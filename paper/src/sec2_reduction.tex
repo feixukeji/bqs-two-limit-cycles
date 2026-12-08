@@ -1,0 +1,169 @@
+\section{Reduction to three equilibria and the line \texorpdfstring{$y=d$}{y=d}}\label{sec:reduction}
+
+\subsection{Reduction}
+
+A quadratic system without finite equilibria has no periodic orbits, since a
+periodic orbit surrounds equilibria of total index one. Otherwise we move one
+equilibrium to the origin. We use the normal forms of Dickson and Perko
+\cite[Theorem~1 and Lemmas~2--4]{DP}: after a linear change of coordinates and a
+multiplication of time by a positive constant, a bounded quadratic system with an
+equilibrium at the origin is linear or has one of the following three forms, and
+the listed inequalities hold.
+\begin{enumerate}
+\item[(I)] $(px,\ dx+ey+xy)$ with $p<0$, $e\le0$;
+\item[(II)] $(px+by+y^2,\ ey)$ with $p,e\le0$ and $p+e<0$;
+\item[(III)] $(px+by+y^2,\ (d-y)x+ey+cy^2)$ with $|c|<2$, and either $p<0$, or
+  $p=d=0$, or $p=0$, $d\ne0$, $b=-d$, $e+cd\le0$.
+\end{enumerate}
+
+In form (I) the line $x=0$ is invariant and $\dot x=px$ has constant sign on
+each side of it, so a periodic orbit would have to lie on $x=0$; but the
+restriction to this line is a scalar equation without periodic orbits. In form
+(II) we have $\dot y=ey$. If $e\ne0$ the same argument applies with the line
+$y=0$, and if $e=0$ every horizontal line is invariant and carries a scalar flow.
+Periodic orbits of linear systems belong to continuous families around a center,
+so they are not isolated.
+
+If $P$ and $Q$ have a common factor, a periodic orbit $\Gamma$ does not meet the
+zero set of that factor (which consists of equilibria). Near $\Gamma$ we may divide
+the field by the factor, which is a change of time, and obtain a field of degree
+at most one. Hence $\Gamma$ is not isolated. In form (III) with $p=d=0$ the common
+factor is $y$. In the last case of (III) the first component is $y(y-d)$, and the
+second component equals $dx$ on $y=0$ and $d(e+cd)$ on $y=d$. So either $y-d$ is
+a common factor, or the origin is the only equilibrium.
+
+Coll, Gasull and Llibre proved \cite[Theorem~C(i)]{CGL} that a bounded quadratic
+system with one or two distinct finite equilibria has at most one limit cycle.
+Therefore Theorem~\ref{thm:main} follows from the case of form (III) with $p<0$
+and three distinct finite equilibria. We write $q=-p>0$ and consider
+\begin{equation}\label{eq:PQ}
+P=-qx+by+y^2,\qquad Q=(d-y)x+ey+cy^2,\qquad q>0,\quad |c|<2 .
+\end{equation}
+
+On $P=0$ we have $x=y(b+y)/q$. Substituting this into $Q$ gives
+\begin{equation}\label{eq:cubic}
+-qQ\bigl(y(b+y)/q,\,y\bigr)=y\,(y^2+Ly+D),\qquad L=b-d-qc,\quad D=-qe-db .
+\end{equation}
+Each real root of this cubic gives exactly one equilibrium. A translation that
+moves an equilibrium to the origin keeps the form~\eqref{eq:PQ} and does not
+change $q$ and $c$; it changes $b,d,e$. We translate the lowest of the three
+equilibria to the origin. Then the three equilibria lie at heights $0<S<B$, so
+\[
+y^2+Ly+D=(y-S)(y-B).
+\]
+
+\medskip
+\noindent\textbf{Standing assumptions.} From now on the system is
+\eqref{eq:PQ} with $q>0$, $|c|<2$, and with equilibria at heights $0<S<B$.
+We put
+\[
+E=e+cd .
+\]
+Dividing \eqref{eq:cubic} by $y$ and evaluating at $y=d$ gives
+\begin{equation}\label{eq:qE}
+qE=(d-S)(B-d).
+\end{equation}
+
+\subsection{The line \texorpdfstring{$y=d$}{y=d} and the nests}
+
+On the line $y=d$ we have $\dot y=Q(x,d)=dE$ for every $x$. So the line is
+invariant if $dE=0$. If $dE\ne0$, every intersection of an orbit with the line
+is transversal and has the direction given by the sign of $dE$.
+
+For an equilibrium $(x_0,y_0)$ let $J$ be the Jacobian matrix of $(P,Q)$. Since
+$P_x=-q$, differentiating \eqref{eq:cubic} along the curve $P=0$ shows that
+$\det J=\varphi'(y_0)$, where $\varphi(y)=y(y-S)(y-B)$. Hence the determinants at
+the equilibria of heights $0$, $S$, $B$ are positive, negative and positive. The
+equilibrium at height $S$ is a saddle and the other two are antisaddles, that
+is, equilibria with positive Jacobian determinant.
+
+\begin{lemma}\label{lem:geometry}
+Let $\Gamma$ be a periodic orbit of \eqref{eq:PQ} and let $D_\Gamma$ be the
+bounded component of $\R^2\setminus\Gamma$.
+\begin{enumerate}
+\item $\Gamma\cup D_\Gamma$ lies in one of the open half-planes $y>d$ and $y<d$.
+\item $D_\Gamma$ contains exactly one equilibrium, and it is an antisaddle.
+  Two periodic orbits around the same antisaddle are nested.
+\item Let $[y_-,y_+]$ be the set of heights of points of $\Gamma$. The heights of
+  the two equilibria outside $D_\Gamma$ do not lie in $[y_-,y_+]$.
+\item Let $(x_0,y_0)$ be the equilibrium in $D_\Gamma$. Then $\Gamma$ meets the
+  half-line $\{y=y_0,\ x<x_0\}$ in exactly one point, and the crossing is
+  transversal.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $dE=0$, the line $y=d$ is invariant and cannot meet $\Gamma$. If $dE\ne0$,
+all crossings of the line go in the same direction, so a closed orbit cannot
+cross it. In both cases $\Gamma$ lies in one open half-plane. The line is
+connected and unbounded, so if it met $D_\Gamma$ it would also meet $\Gamma$.
+
+(2) The sum of the indices of the equilibria in $D_\Gamma$ is one. We show that
+the saddle is not in $D_\Gamma$. A saddle has a real eigenvector $w$. On the line
+through the saddle in direction $w$, the component of the field normal to the
+line is a polynomial of degree at most two in the arclength parameter $\sigma$
+measured from the saddle. Its constant term vanishes because the saddle is an
+equilibrium, and its linear term vanishes because $Jw$ is parallel to $w$. So the
+normal component is $\kappa\sigma^2$ for some constant $\kappa$. If $\kappa\ne0$,
+all crossings of the line away from the saddle have the same direction; if
+$\kappa=0$, the line is invariant. In either case a periodic orbit cannot meet
+the line: in the first case it would have to cross back in the opposite
+direction. But a periodic orbit surrounding the saddle meets every line through
+the saddle. So $D_\Gamma$ contains antisaddles only, and since the index sum is
+one it contains exactly one. Two periodic orbits are disjoint Jordan curves, and
+if they surround the same point they are nested.
+
+(3) and (4). Let $y_1$ be a height with $y_1\ne d$. On the horizontal line
+$y=y_1$ the function $Q$ is a nonconstant affine function of $x$, so it vanishes
+at exactly one point $x^*$. If $(x^*,y_1)\notin\Gamma$, every point of
+$\Gamma$ on this line is a transversal crossing. Along the line, consecutive
+crossings of a Jordan curve traversed by a flow alternate in direction, so the
+sign of $Q$ alternates along the crossing points. Since $Q$ changes sign only at
+$x^*$, there are at most two crossings, one on each side of $x^*$. If
+$y_-<y_1<y_+$, there are at least two crossings, hence exactly two, and the point
+$(x^*,y_1)$ between them lies in $D_\Gamma$.
+
+Now let $y_1$ be the height of an equilibrium. If $y_1=d$, then $y_1\notin
+[y_-,y_+]$ by (1). If $y_1\ne d$, then $(x^*,y_1)$ is this equilibrium, which is
+not on $\Gamma$. The height $y_1$ is not $y_-$ or $y_+$,
+since at a point of $\Gamma$ of extremal height we have $Q=0$. If $y_-<y_1<y_+$,
+the previous paragraph shows that the equilibrium lies in $D_\Gamma$. This proves
+(3). Applied to the equilibrium in $D_\Gamma$, the same argument shows that
+$\Gamma$ crosses the line $y=y_0$ exactly once on each side of $x_0$, which
+gives (4).
+\end{proof}
+
+The family of periodic orbits surrounding a given antisaddle, isolated or not,
+is called a \emph{nest}. By Lemma~\ref{lem:geometry} there are at most two nests, every
+periodic orbit belongs to exactly one nest, and all orbits of a nest cross the
+same half-line transversally, once each.
+
+\subsection{Li\'enard form on each side of the line}
+
+On each open half-plane $\pm(y-d)>0$ put
+\begin{equation}\label{eq:uv}
+u=\log|y-d|,\qquad v=\frac{Q}{y-d}.
+\end{equation}
+Since $\partial v/\partial x=-1$, the map $(x,y)\mapsto(u,v)$ is a diffeomorphism
+of the half-plane onto $\R^2$. Dividing $Q$ by $y-d$ gives
+$v=-x+e+2cd+c(y-d)+dE/(y-d)$, and a direct computation using \eqref{eq:cubic}
+gives
+\begin{equation}\label{eq:G}
+\dot u=v,\qquad \dot v=-g+\beta v,\qquad
+g=\frac{y(y-S)(y-B)}{y-d},\qquad
+\beta=c(y-d)-q-\frac{dE}{y-d},
+\end{equation}
+where $y=d\pm e^u$. Here $g$ and $\beta$ depend on $u$ only.
+
+Let the antisaddle at height $y_0$ be surrounded by some periodic orbit; then
+$y_0\ne d$ by Lemma~\ref{lem:geometry}(1). Let $J_y$ be the connected component
+containing $y_0$ of the set obtained from $\R$ by removing $d$ and the heights of
+the other two equilibria. By Lemma~\ref{lem:geometry}, the set of heights of each
+orbit of the nest is a compact subset of $J_y$. In the coordinates
+\eqref{eq:uv}, $J_y$ corresponds to an open interval $J$ of values of $u$, and
+all orbits of the nest lie in $J\times\R$. We call $J\times\R$ the \emph{strip
+of the nest}. In this strip, $g$ vanishes only at the
+point $u_0$ corresponding to the height $y_0$. The Jacobian determinant of the
+field $(v,-g+\beta v)$ at $(u_0,0)$ is $g'(u_0)$, and it is positive because
+the equilibrium is an antisaddle. Hence $g<0$ for $u<u_0$ and $g>0$ for $u>u_0$
+in the strip.

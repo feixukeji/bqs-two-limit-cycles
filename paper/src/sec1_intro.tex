@@ -1,0 +1,136 @@
+\section{Introduction}\label{sec:intro}
+
+A planar quadratic system is a system
+\[
+\dot x=P(x,y),\qquad \dot y=Q(x,y)
+\]
+where $P$ and $Q$ are real polynomials of degree at most two and at least one of
+them has degree two. Following Dickson and Perko~\cite{DP}, we call the system
+\emph{bounded} if every positive semi-orbit exists for all $t\ge0$ and is
+bounded. The bound may depend on the orbit. A \emph{limit cycle} is an isolated
+nonconstant periodic orbit. Throughout the paper limit cycles are counted as
+geometric curves: two limit cycles are different if they are different subsets
+of the plane.
+
+Dickson and Perko classified bounded quadratic systems~\cite{DP}. When the set
+of finite equilibria of such a system is finite, it contains at most three
+points. Coll, Gasull and Llibre~\cite[Theorem~C(i)]{CGL} proved that a bounded
+quadratic system with one or two finite equilibria has at most one limit cycle.
+Their Proposition~C5 bounds the order of a weak focus of a bounded quadratic
+system by two; see also~\cite[Theorem~2.8]{DHP} for the corresponding bound on
+small-amplitude limit cycles. Li, Llibre and Zhang~\cite[Theorem~C]{LLZ} showed
+that at most two limit cycles appear when a bounded quadratic system with a
+center is perturbed within the class of bounded quadratic systems. Bounded quadratic systems
+with two limit cycles exist, both with one cycle around each of the two
+antisaddles and with two cycles around the same antisaddle; see~\cite[\S4.14, Corollaries~1
+and~2]{Perko} and~\cite{LLZ}. Based on these results Perko
+conjectured~\cite[\S4.14, p.~488]{Perko} that every bounded quadratic system has
+at most two limit cycles. A survey of bounded quadratic systems and their local
+bifurcations is given in~\cite{DHP}.
+
+We prove the conjecture.
+
+\begin{theorem}\label{thm:main}
+Every bounded quadratic system has at most two limit cycles.
+\end{theorem}
+
+Together with the examples quoted above, Theorem~\ref{thm:main} shows that two
+is the maximal number of limit cycles of a bounded quadratic system.
+
+\subsection*{Outline of the proof}
+By the Dickson--Perko normal forms and the theorem of Coll, Gasull and Llibre,
+it suffices to consider the systems
+\begin{equation}\label{eq:intro-system}
+\dot x=-qx+by+y^2,\qquad \dot y=(d-y)x+ey+cy^2,\qquad q>0,\quad |c|<2,
+\end{equation}
+with three distinct finite equilibria. Section~\ref{sec:reduction} carries out
+this reduction. The equilibria lie at three heights $0<S<B$; the middle one is a
+saddle and the other two are antisaddles. On the line $y=d$ the vertical
+velocity is the constant $dE$, where $E=e+cd$. Hence the line is invariant or
+is crossed in one direction only, and every periodic orbit lies on one side of
+it. On each side, the coordinates $u=\log|y-d|$ and $v=\dot y/(y-d)$ turn the
+system into an equation of the form
+\[
+\dot u=v,\qquad \dot v=-g(u)+\beta(u)v.
+\]
+We also show that every periodic orbit surrounds exactly one antisaddle, and that
+its range of heights avoids the heights of the other two equilibria. We call the
+family of periodic orbits surrounding a given antisaddle, isolated or not, a
+\emph{nest}. There are at most two nests.
+
+The parameters are then divided into twelve cases by explicit sign and order
+conditions on the coefficients (Section~\ref{sec:cases}). In each case we bound
+the number of cycles in each nest by one of the following tools:
+\begin{itemize}
+\item a Dulac function or an energy function (Lemma~\ref{lem:dulac});
+\item a uniqueness lemma for Li\'enard equations whose damping has one simple
+  root, related to a lemma of Zhao and Zhang~\cite{ZZ}
+  (Lemma~\ref{lem:oneroot});
+\item a uniqueness lemma of the type introduced by Zhang Zhifen~\cite{Zhang58,Zhang86},
+  in a variant with strict derivative conditions of the form used by
+  Coppel~\cite[Theorem~2]{Coppel88} (Lemma~\ref{lem:zhang});
+\item a comparison of the two halves of an orbit at equal potential, which
+  excludes cycles when the trace at the upper antisaddle is not positive
+  (Proposition~\ref{prop:nonpos-trace});
+\item two theorems on a normalized Li\'enard equation (Theorems~\ref{thm:W1}
+  and~\ref{thm:W2}), which give at most one and at most two cycles,
+  respectively.
+\end{itemize}
+In eleven of the twelve cases every nest contains at most one cycle. In the
+remaining case the nest on the far side of the line $y=d$ is empty, and the nest
+on the side of the saddle contains at most two cycles by Theorem~\ref{thm:W2}.
+Since every cycle belongs to exactly one nest, the total number is at most two.
+
+Theorems~\ref{thm:W1} and~\ref{thm:W2} are proved in
+Sections~\ref{sec:halforbits} and~\ref{sec:standard} with the method of Cao,
+Chen and Tang~\cite{CCT}. A periodic orbit of a Li\'enard system is cut along the
+vertical axis into two half-orbits. Each half-orbit is described by its
+half-width and the relative midpoint of its endpoints, and it is compared with an
+arc of a model system whose Li\'enard primitive, written as a function of the
+potential, is a quadratic polynomial. For a matched pair of half-orbits the
+endpoint data determine the return multiplier. We use the quadratic fit of
+\cite[\S\S2--4]{CCT} and give complete proofs of the facts we need. Our
+criterion for two cycles, Proposition~\ref{prop:cond-curv}, uses the sign of the
+derivative of the left curvature only where this curvature is nonnegative; the
+left branch need not be convex (Remark~\ref{rem:nonconvex}).
+
+For Lemmas~\ref{lem:oneroot} and~\ref{lem:zhang} we give complete proofs as
+well. We do not rely on the hyperbolicity statements that are sometimes attached
+to Zhang's theorem in the literature, and Lemma~\ref{lem:oneroot} is proved
+without reference to~\cite{ZZ}.
+
+\subsection*{Use of computer algebra}
+Many steps of the proof come down to identities between explicit rational
+functions, to factorizations, and to sign statements for explicit polynomials
+on explicit sets. Each of these is stated in the text together with the reason
+it holds. We also checked these algebraic steps with a script that uses exact
+rational arithmetic in SymPy; no numerical approximation and no decision
+procedure is used. The analytic hypotheses and the limiting arguments are given
+in the text and are not part of the script. Appendix~\ref{app:checks} lists what
+the script checks.
+The script also enumerates all orderings of the quantities that define the
+twelve cases and confirms that every ordering falls into exactly one case.
+
+\subsection*{Formal verification}
+Theorem~\ref{thm:main}, Theorems~\ref{thm:W1} and~\ref{thm:W2}, and the
+existence of a bounded quadratic system with exactly two limit cycles have been
+formalized in the proof assistant Lean~4 (version 4.36.0) with the Mathlib
+library. In the formal statement a limit cycle is a nonconstant periodic orbit
+that has an open neighbourhood containing no other periodic orbit, and limit
+cycles are counted as subsets of the plane. The formalization does not assume
+the results of Dickson--Perko and Coll--Gasull--Llibre; it proves the parts of
+them that are used. The four main statements depend only on the standard axioms
+of Lean (propositional extensionality, choice and quotient soundness). They were
+checked by the Lean kernel, by a complete replay of all declarations including
+Mathlib, and by the independent type checker \texttt{nanoda}. Several
+intermediate lemmas are formalized in the special form needed for the proof or
+by a different argument, and the statement at the end of
+Section~\ref{sec:cases} about all periodic orbits is not formalized. The Lean
+source files are distributed together with this paper.
+
+\subsection*{Notation}
+Dots denote derivatives with respect to the time $t$ of the system under
+discussion. A prime denotes the derivative with respect to the variable named
+in the text; when a lemma uses a prime in a different sense, this is stated in
+the lemma. Symbols introduced in a section are local to that section unless
+stated otherwise.

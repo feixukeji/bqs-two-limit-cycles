@@ -1,0 +1,333 @@
+\section{Three uniqueness lemmas for Li\'enard equations}\label{sec:tools}
+
+In this section we consider equations of the form
+\begin{equation}\label{eq:lienard-u}
+\dot u=v,\qquad \dot v=-g(u)+\beta(u)v,\qquad (u,v)\in I\times\R,
+\end{equation}
+where $I$ is an open interval, and related systems. We call $g$ the restoring
+force and $\beta$ the gain. Replacing $(t,v)$ by $(-t,-v)$ changes $\beta$ into
+$-\beta$ and keeps $g$; it maps periodic orbits to periodic orbits.
+
+\subsection{Dulac functions}
+
+\begin{lemma}\label{lem:dulac}
+Let $g,\beta\in C^1(I)$ and let $J\in C^1(I)$. Put
+\begin{equation}\label{eq:dulac}
+\rho=\exp\Bigl(-J(u)v+\int^u J\beta\,du\Bigr),\qquad
+\frac{\dv(\rho X)}{\rho}=\beta+Jg-J'v^2,
+\end{equation}
+where $X$ is the vector field \eqref{eq:lienard-u}. If
+$\beta+Jg-J'v^2$ has constant sign on $I\times\R$ and does not vanish
+identically on any nonempty open set, then \eqref{eq:lienard-u} has no periodic
+orbit in $I\times\R$. In particular this holds with $J=0$ if $\beta$ has constant
+sign on $I$ and does not vanish identically on any open subinterval.
+\end{lemma}
+
+\begin{proof}
+The formula for $\dv(\rho X)/\rho$ follows by differentiating $\log\rho$. If
+$\Gamma$ were a periodic orbit bounding the open disc $D_\Gamma$, the flux of
+$\rho X$ through $\Gamma$ would be zero, while by Green's formula it equals the
+integral of $\dv(\rho X)$ over $D_\Gamma$, which is nonzero.
+\end{proof}
+
+\subsection{Damping with one simple root}
+
+The next lemma is close to Lemma~2 of Zhao and Zhang~\cite{ZZ}. We give a
+complete proof.
+
+\begin{lemma}\label{lem:oneroot}
+In \eqref{eq:lienard-u}, let $z=z(u)$ be a $C^1$ function with $dz/du>0$ which
+maps $I$ onto $(z_{\min},\infty)$, and let $z_f\in(z_{\min},\infty)$. Assume
+that for some $\epsilon\in\{1,-1\}$ and some real $\zeta$
+\[
+\epsilon\beta=C(z)(z-\zeta),\qquad g=C(z)W(z)(z-z_f),\qquad C>0,\quad W>0,\quad W_z>0
+\]
+on $(z_{\min},\infty)$, with $C,W\in C^1$. Then \eqref{eq:lienard-u} has at most
+one periodic orbit in $I\times\R$.
+\end{lemma}
+
+\begin{proof}
+By the remark at the start of the section we may assume that
+$\beta=C(z)(z-\zeta)$. Write $z'=dz/du>0$.
+
+If $\zeta\le z_{\min}$, then $\beta>0$ on $I$ and Lemma~\ref{lem:dulac} with
+$J=0$ excludes periodic orbits.
+
+If $\zeta\ge z_f$, take $J=-1/W$ in \eqref{eq:dulac}. Then
+\[
+\beta+Jg-J'v^2=C(z)(z_f-\zeta)-J'v^2,\qquad J'=\frac{W_zz'}{W^2}>0,
+\]
+which is $\le0$ and is negative wherever $v\ne0$. Lemma~\ref{lem:dulac} excludes
+periodic orbits, also when $\zeta=z_f$.
+
+It remains to treat $z_{\min}<\zeta<z_f$. Let $u_f=z^{-1}(z_f)$, and put
+$x=u-u_f$ and $x_0=z^{-1}(\zeta)-u_f<0$. Reversing time and replacing $v$ by
+$-v$ we obtain
+\[
+\dot x=v,\qquad \dot v=-g-fv,\qquad f=C(z)(z-\zeta).
+\]
+Now $xg>0$ for $x\ne0$, $f<0$ for $x<x_0$ and $f>0$ for $x>x_0$. For $x\ne x_0$
+put
+\[
+h=\frac gf=W(z)\,\frac{z-z_f}{z-\zeta}.
+\]
+On the two outer regions $x<x_0$ and $x>0$,
+\[
+h_z=W_z\,\frac{z-z_f}{z-\zeta}+\frac{W(z)(z_f-\zeta)}{(z-\zeta)^2}>0 .
+\]
+Hence $H=h_x/f$ is negative for $x<x_0$ and positive for $x>0$. Apart from the
+sign of $h$, which follows from the signs of $g$ and $f$, this is the only
+property of $h$ that we use.
+
+Let $\Gamma$ be a periodic orbit. The only equilibrium in the strip is $(0,0)$,
+since an equilibrium needs $v=g=0$. The orbit $\Gamma$ has index one, so its
+interior contains $(0,0)$. Each of the two vertical half-lines
+$\{x=0,\ v>0\}$ and $\{x=0,\ v<0\}$ runs from $(0,0)$ to infinity, so it meets
+$\Gamma$. All intersections are transversal because $\dot x=v\ne0$ there, and
+the sign of $\dot x$ is constant on each half-line. At consecutive crossing
+points along a half-line, a Jordan curve traversed by a flow crosses in
+opposite directions. Since all crossings of one half-line have the same
+direction, each half-line meets $\Gamma$ exactly once, and $\Gamma$ is
+traversed clockwise.
+On the part of $\Gamma$ in $x>0$, every point with $v=0$ is a strict local
+maximum of $x$ because $\dot v=-g<0$ there; on the part in $x<0$, every such
+point is a strict local minimum. Hence $\Gamma$ has exactly two turning points,
+with abscissae $l<0<r$. The energy $v^2/2+\int g\,dx$ has derivative $-fv^2$, so
+$\oint fv^2\,dt=0$. If $l\ge x_0$, then $f\ge0$ on $[l,r]$ and $f>0$ on an
+interval, which is impossible. So $l<x_0$.
+
+On $l<x<r$ write the two branches of $\Gamma$ as $v=p(x)>0$ and $v=-n(x)<0$, and
+put
+\[
+A=p+n,\qquad \tau=\frac{p^2-n^2}{2},\qquad \Delta=pn .
+\]
+From $p_x=-f-g/p$ and $n_x=f-g/n$ we get
+\[
+A_x=-\frac{gA}{\Delta},\qquad \tau_x=-fA .
+\]
+Thus $\tau$ increases on $(l,x_0)$ and decreases on $(x_0,r)$, and $\tau=0$ at
+$l$ and at $r$. Let $\tau_*=\tau(x_0)>0$. For $0<\tau<\tau_*$ let
+$x_L(\tau)\in(l,x_0)$ and $x_R(\tau)\in(x_0,r)$ be the two points with this
+value of $\tau$, and let $A_L,A_R$, $h_L,h_R$, $H_L,H_R$ be the values of
+$A,h,H$ at these points. Since $p-n=2\tau/A$,
+\[
+\Delta=\frac{A^2}{4}-\frac{\tau^2}{A^2},\qquad
+\frac{dA}{d\tau}=\frac h\Delta,\qquad \frac{dh}{d\tau}=-\frac HA
+\]
+on each branch. For fixed $\tau$, $\Delta$ is strictly increasing in $A$.
+
+At $x_0$ both speeds $p,n$ are nonzero, so $A(x_0),\Delta(x_0)>0$. Since
+$f'(x_0)=C(\zeta)z'(u_f+x_0)>0$, the relation $\tau_x=-fA$ gives
+\[
+\tau_*-\tau(x)=\tfrac12f'(x_0)A(x_0)(x-x_0)^2+o\bigl((x-x_0)^2\bigr).
+\]
+So on both branches $dA/d\tau=g/(f\Delta)=O((\tau_*-\tau)^{-1/2})$, which is
+integrable up to $\tau_*$, and $A_L$, $A_R$ tend to the same limit $A(x_0)$. Put
+$\tau_c=\tau(0)$. For $\tau_c<\tau<\tau_*$ we have $x_R\in(x_0,0)$, where $g<0<f$,
+and $x_L<x_0$, where $g<0$ and $f<0$; hence $h_L>0>h_R$. Integrating
+$d(A_L-A_R)/d\tau>0$ up to $\tau_*$ gives $A_R>A_L$ on $[\tau_c,\tau_*)$.
+
+Suppose that $A_R<A_L$ on some interval, and let $(a,b)$ be a maximal such
+interval. Then $0\le a<b<\tau_c$. If $a>0$, the difference $A_R-A_L$ is zero at
+$a$ and negative after $a$; since $\Delta$ depends only on $A$ and $\tau$, this
+gives $h_R(a)\le h_L(a)$. The same inequality holds if $a=0$. Indeed, at a
+turning point $X\in\{l,r\}$ we have $\ddot x=-g(X)\ne0$, so with
+$\delta=|x-X|$ we have $p,n\sim\sqrt{2|g(X)|\delta}$, and integrating
+$\tau_x=-fA$ gives $A^3/\tau\to12h(X)$ as $\tau\to0$. On $(a,b)$ we have
+$x_R>0$ and $x_L<x_0$, so
+\[
+\frac{d(h_R-h_L)}{d\tau}=-\frac{H_R}{A_R}+\frac{H_L}{A_L}<0 .
+\]
+Hence $h_R(b)<h_L(b)$. At $b$ the two widths are equal, so the derivative of
+$A_R-A_L$ at $b$ is $(h_R-h_L)/\Delta<0$. On the other hand $A_R-A_L<0$ on
+$(a,b)$ and $A_R-A_L=0$ at $b$, so this derivative is nonnegative, a
+contradiction. Therefore $A_R\ge A_L$ on $(0,\tau_*)$, with
+strict inequality on $[\tau_c,\tau_*)$.
+
+The integral of the damping along $\Gamma$ is
+\[
+I=\oint_\Gamma f\,dt=\int_l^r\frac{fA}{\Delta}\,dx
+=\int_0^{\tau_*}\Bigl(\frac1{\Delta_R}-\frac1{\Delta_L}\Bigr)d\tau<0 .
+\]
+Near the turning points $\Delta\asymp\tau^{2/3}$, and at all other endpoints the
+speeds are nonzero, so these integrals converge. The divergence of the field is
+$-f$, so the multiplier of $\Gamma$ is $\exp(-I)>1$. Thus every periodic orbit of
+the reversed system is hyperbolic and repelling.
+
+Suppose there are two periodic orbits. The closed annulus between them contains
+no equilibrium. By the Poincar\'e--Bendixson theorem the positive orbit of each
+of its points has a periodic orbit as $\omega$-limit set, so it returns to the
+half-line $\{x=0,\ v>0\}$. The return map on the segment of this half-line
+between the two orbits is continuous and increasing. Its fixed points are the
+periodic orbits, and at each of them the return map has derivative $>1$. The
+fixed points are isolated, hence finite in number, and at each of them the
+displacement changes sign from negative to positive. Two consecutive zeros of a
+continuous function cannot both be crossings from negative to positive. This
+contradiction proves the lemma.
+\end{proof}
+
+\subsection{Zhang's lemma with an increasing velocity function}
+
+The following lemma is a version of the uniqueness theorem of Zhang
+Zhifen~\cite{Zhang58,Zhang86}. Coppel~\cite[Theorem~2]{Coppel88} states a
+theorem of this type with the conclusion that there is at most one periodic orbit
+and that it is stable if it exists. Our lemma assumes a strict sign of the
+derivative of $f/g_1$, which is stronger than the monotonicity assumed by Coppel,
+and it also excludes a neutral cycle. We include a proof.
+
+\begin{lemma}\label{lem:zhang}
+Let $w_*$ lie in an open interval $I$, and consider on $I\times\R$ the system
+\begin{equation}\label{eq:zhang}
+\frac{dw}{d\tau}=U:=\psi(V)-F(w),\qquad \frac{dV}{d\tau}=-g_1(w),
+\end{equation}
+with $f=F'$. Assume $f,g_1\in C^1(I)$, $\psi\in C^1(\R)$, $\psi'>0$, and, for
+$w\ne w_*$,
+\begin{equation}\label{eq:zhang-hyp}
+(w-w_*)g_1(w)>0,\qquad f(w_*)\,\bigl(f/g_1\bigr)'(w)<0 .
+\end{equation}
+Then \eqref{eq:zhang} has at most one nonconstant periodic orbit in $I\times\R$.
+If it exists, it is attracting when $f(w_*)<0$ and repelling when $f(w_*)>0$,
+and its multiplier is not equal to one.
+\end{lemma}
+
+\begin{proof}
+Reversing time and putting $\widehat V=-V$ replaces $(\psi,F,g_1)$ by
+$(-\psi(-\widehat V),-F,g_1)$. This keeps both strict inequalities
+\eqref{eq:zhang-hyp} and $\psi'>0$, and the return maps are replaced by their
+inverses. So we may assume $f(w_*)<0$. Then $m=f/g_1$ satisfies $m'>0$ on both
+sides of $w_*$, and $m(w_*^-)=+\infty$, $m(w_*^+)=-\infty$.
+
+\emph{A common section and the innermost cycle.} Let $\Gamma$ be a periodic
+orbit. Since $\oint g_1\,d\tau=0$, it meets both sides of $w=w_*$. On the line
+$w=w_*$ we have $g_1=0$, so every intersection of $\Gamma$ with this line that is
+not an equilibrium is transversal, and both directions of crossing occur.
+Hence the equation $\psi(V_e)=F(w_*)$ has a solution, which is unique because
+$\psi$ is increasing; we do not need $\psi$ to be onto. The point $(w_*,V_e)$ is
+the only equilibrium. The upper half-line $\Sigma=\{w=w_*,\ V>V_e\}$ is crossed
+only to the right and the lower half-line only to the left. Crossings of a
+Jordan curve along a half-line alternate, so $\Gamma$ meets each half-line
+exactly once, the equilibrium lies inside $\Gamma$, and periodic orbits are
+nested. Where $U=0$ we have $d^2w/d\tau^2=-\psi'(V)g_1(w)$, which is negative for
+$w>w_*$ and positive for $w<w_*$. So each periodic orbit runs clockwise, has
+exactly one leftmost point $w_-<w_*$ and one rightmost point $w_+>w_*$, and
+consists of an upper arc with $U>0$ and a lower arc with $U<0$, both graphs over
+$(w_-,w_+)$.
+
+Fix a periodic orbit as an outer boundary. Inside it the only equilibrium is
+$(w_*,V_e)$. Put
+\[
+\mathcal H=\int_{w_*}^w g_1(r)\,dr+\int_{V_e}^V\bigl[\psi(\nu)-F(w_*)\bigr]d\nu,
+\qquad
+\frac{d\mathcal H}{d\tau}=-g_1(w)\bigl[F(w)-F(w_*)\bigr].
+\]
+The function $\mathcal H$ is positive definite near the equilibrium. In a small
+sublevel disc, $d\mathcal H/d\tau\ge0$, with strict inequality for $w\ne w_*$,
+and an orbit other than the equilibrium cannot stay on the line $w=w_*$ for a
+time interval. Hence orbits cannot enter small sublevel discs, even if
+$g_1'(w_*)=0$. Every orbit inside the outer cycle other than the equilibrium
+stays, in forward time, in the closed disc bounded by the outer cycle and
+outside some small sublevel disc. By the Poincar\'e--Bendixson theorem its
+$\omega$-limit set is a periodic orbit, which crosses $\Sigma$; so the orbit
+returns to $\Sigma$. Let $\Pi(s)$ be the return map, where $s=V$ is the height on
+$\Sigma$; it is $C^1$. For $s$ close to $V_e$ we have $\Pi(s)>s$: while the orbit
+stays in a small disc, $\mathcal H$ increases strictly, once it leaves the disc it
+cannot come back, and $\mathcal H$ is increasing along $\Sigma$. Let $s_C$ be the
+smallest fixed point between such an $s$ and the height of the outer cycle, and
+let $C$ be the corresponding periodic orbit, the \emph{innermost} cycle. The
+displacement is positive to the left of $s_C$, so $\Pi'(s_C)\le1$. The divergence
+of \eqref{eq:zhang} is $-f$, so
+\[
+\Pi'(s_C)=\exp(-I_C),\qquad I_C=\oint_C f\,d\tau\ge0 .
+\]
+
+\emph{Two cuts.} For every periodic orbit with $I_C\ge0$ we have
+$m(w_-)<m(w_+)$. Otherwise choose $\lambda$ with $m(w_+)\le\lambda\le m(w_-)$.
+By the monotonicity of $m$ on each side and the sign of $g_1$, the function
+$f_\lambda=f-\lambda g_1$ is $\le0$ on $[w_-,w_+]$ and $f_\lambda(w_*)<0$. Since
+$\oint g_1\,d\tau=0$, this contradicts $\oint_C f_\lambda\,d\tau=I_C\ge0$.
+
+Now choose $m(w_-)<\lambda<m(w_+)$. By the limits of $m$ at $w_*$ there are
+unique points $w_-<l<w_*<r<w_+$ with $m(l)=m(r)=\lambda$, and $f_\lambda<0$ on
+$(l,r)$. Along orbits we write the same quantity $f_\lambda\,d\tau$ in two ways:
+\[
+\begin{array}{lll}
+\toprule
+\text{region} & \text{1-form } \omega & d\omega/(dw\wedge dV)\\
+\midrule
+\text{near the upper and lower arcs, } l<w<r & f_\lambda\,dw/U & f_\lambda\psi'(V)/U^2\\
+w<l \text{ or } w>r & -(m-\lambda)\,dV & -m'\\
+\bottomrule
+\end{array}
+\]
+Both area densities are negative. Let $C$ be a periodic orbit with $I_C\ge0$ and
+let $\Gamma$ be a periodic orbit outside it. Cut the closed annulus between them
+along the two vertical segments $w=l$ and $w=r$. The two middle pieces lie above
+the upper arc of $C$ and below its lower arc, respectively; since $\psi$ is
+increasing, $U$ has the same sign in each piece as on the adjacent arc of $C$, so
+the form $f_\lambda\,dw/U$ has no singularity there. On the cuts both forms
+vanish. Applying Green's formula to each piece, with the outer orbit oriented
+clockwise, gives
+\[
+I_\Gamma-I_C=-\iint_{\text{annulus}}d\omega>0 .
+\]
+
+\emph{No neutral innermost cycle.} Near the innermost cycle $C$ we compare two
+open return arcs starting on $\Sigma$, using the same two cuts. All crossings of
+the cuts are transversal. Hence for initial points close to $s_C$ the return arc
+crosses the cuts in the same order as $C$, and its two middle parts (the upper
+one cut at $\Sigma$) still have $U\ne0$. Let $T(s)$ be the return time and
+$\Phi_\tau$ the flow. For $s_1<s_2$, the map
+$(\theta,s)\mapsto\Phi_{\theta T(s)}(w_*,s)$, $0\le\theta\le1$,
+$s_1\le s\le s_2$, parametrizes the strip between the two return arcs. It is
+injective in the interior: an intersection would force one arc to meet $\Sigma$
+before its end, or one arc to close up before its end, by uniqueness of
+solutions. Its Jacobian is
+$T(s)U(w_*,s)\exp\bigl(-\int_0^{\theta T(s)}f\,d\tau\bigr)>0$; the extra term
+$\theta T'(s)\partial_\tau\Phi$ in the $s$-derivative is parallel to the flow and
+does not change the determinant. So the boundary of the strip, with the outer arc
+traversed forward and the inner arc backward, is negatively oriented. Cut the
+strip at the crossings with $w=l$ and $w=r$. The initial and final closing
+segments both lie on $\Sigma$ but belong to different pieces, so Green's formula
+can be applied piece by piece. On the closing segments $dw=0$ and on the cuts
+$\omega=0$. Since the area densities are negative,
+\[
+I_\lambda(s_2)>I_\lambda(s_1),\qquad
+I_\lambda(s)=\int_0^{T(s)}f_\lambda(w(\tau))\,d\tau .
+\]
+The variational formula for the open return arc gives
+\[
+U(w_*,\Pi(s))\,\Pi'(s)=U(w_*,s)\exp\Bigl(-\int_0^{T(s)}f\,d\tau\Bigr),\qquad
+\Pi(s)-s=-\int_0^{T(s)}g_1\,d\tau .
+\] On $\Sigma$ introduce the increasing
+coordinate $\xi$ with $d\xi=e^{-\lambda s}U(w_*,s)\,ds$. The return map in this
+coordinate, $\Pi_\xi$, satisfies
+\[
+\Pi_\xi'(\xi(s))=\exp\Bigl[-\lambda(\Pi(s)-s)-\int_0^{T(s)}f\,d\tau\Bigr]
+=e^{-I_\lambda(s)} .
+\]
+If $I_C=0$, then $I_\lambda(s_C)=I_C=0$, so $\Pi_\xi'>1$ to the left of the fixed
+point. Integrating up to the fixed point gives $\Pi_\xi(\xi)-\xi<0$ to the left
+of it, which contradicts the positive displacement to the left of the innermost
+cycle. Hence $I_C>0$, and the comparison of the previous step gives $I>0$ for
+every periodic orbit.
+
+\emph{Conclusion.} If there were two periodic orbits, the return map would be
+defined on the closed segment of $\Sigma$ between them. All fixed points have
+multiplier less than one, so each is an isolated zero of the displacement at
+which it changes sign from positive to negative. By compactness there are
+finitely many such zeros, and two consecutive ones cannot both be crossings in
+the same direction. This proves the lemma.
+\end{proof}
+
+\begin{remark}\label{rem:coppel}
+Coppel~\cite[Theorem~2, p.~4]{Coppel88} writes the system as
+$X'=F_c(X)-\phi(Y)$, $Y'=g_c(X)$ with $F_c(X)=\int_0^Xf_c$, and assumes
+$Xg_c(X)>0$ for $X\ne0$, $f_c(0)>0$, $f_c/g_c$ decreasing on each side of $0$,
+and $\phi\in C^1(\R)$ with $\phi(0)=0$ and $\phi'>0$. Lemma~\ref{lem:zhang} is a
+variant with a strict derivative condition and does not cover Coppel's full
+monotonicity assumption: for $g_c(X)=X$, $f_c(X)=1+2X^2-X^4/3$, $\phi(Y)=Y$, the
+quotient $f_c/g_c$ is strictly decreasing on each side of $0$, but its derivative
+$-(X-1/X)^2$ vanishes at $X=\pm1$. In our application (Lemma~\ref{lem:branch9})
+the derivative is strictly negative in Coppel's coordinates, as shown at the end
+of Section~\ref{subsec:branch9}. We use only Lemma~\ref{lem:zhang}.
+\end{remark}

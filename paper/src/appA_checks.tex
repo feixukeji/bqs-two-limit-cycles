@@ -1,0 +1,83 @@
+\section{The algebraic checks}\label{app:checks}
+
+The algebraic steps listed below (identities between rational functions,
+factorizations and sign statements for explicit polynomials) were checked with a
+Python script, \texttt{verify.py}, provided as an ancillary file. The script uses
+SymPy with exact rational arithmetic. It uses no floating point numbers and no
+decision procedure such as an SMT solver. It runs in about one minute. The
+script checks algebraic reductions only; the analytic hypotheses, the
+asymptotic expansions and the limiting arguments are proved in the text.
+
+The script uses two kinds of checks. An \emph{identity} $X=Y$ is checked by
+verifying that $X-Y$ cancels to $0$ as a rational function. A \emph{positivity}
+statement for a rational function on an open set is checked by writing the set as
+the image of a positive orthant under an explicit substitution (for example
+$B=S+\gamma$ with $\gamma>0$), and verifying that after cancellation the
+numerator and the denominator are nonzero polynomials with nonnegative
+coefficients. Each statement checked in this way is also justified in the
+text.
+
+The checks are grouped as follows.
+\begin{enumerate}
+\item \emph{Section~\ref{sec:reduction}.} The elimination identity
+  \eqref{eq:cubic}, the identity \eqref{eq:qE}, the Jacobian determinants at the
+  three equilibria and their signs, the form \eqref{eq:G}, the change of
+  coordinates $(x,y)\mapsto(x-x_B/q,B-y)$ and its effect on the coefficients.
+\item \emph{Section~\ref{sec:tools}.} Formula \eqref{eq:dulac}; the identities
+  $A_x=-gA/\Delta$, $\tau_x=-fA$, $\Delta=A^2/4-\tau^2/A^2$ in the proof of
+  Lemma~\ref{lem:oneroot}, the monotonicity of $\Delta$ in $A$, the limit
+  $A^3/\tau\to12h(X)$, the sign of $h_z$, and the second order expansion of
+  $\tau$ at $x_0$; in Lemma~\ref{lem:zhang}, the divergence, the derivative of
+  $\mathcal H$, the two 1-forms and their area densities, the behaviour under
+  the reflection, the determinant of the parametrization of the strip between two
+  return arcs, and the formula for $\Pi_\xi'$.
+\item \emph{Section~\ref{sec:transport}.} The normal form and the formulas for
+  $b$, $e$, $E$; equation \eqref{eq:normal-lienard} and the traces;
+  identity \eqref{eq:TS-identity}; the factorization of $zK$ and the two weights
+  in Lemma~\ref{lem:branch8}, including the derivative of the upper weight and the
+  identity for $A-s/t-c(s/t)^2$; in Lemma~\ref{lem:branch9}, the slopes $w_S,w_B$,
+  the equations for $w$ and $\log y$, the identity
+  $(dw+e)L-(c-w)N=-(w-w_S)(w-w_B)$, the transformed system and the formula for
+  $(F'/g_1)'$, and the comparison with Coppel's form; in
+  Proposition~\ref{prop:nonpos-trace}, the potential $G$, the identities
+  \eqref{eq:E-identities} and \eqref{eq:E1}, the derivative of
+  $(z-h)g-2hG$, the formula for $(g_u(j)-g_u(i))/(j-i)$, and the scaling
+  behaviour of $X$ and $Y$.
+\item \emph{Section~\ref{sec:halforbits}.} The transport formulas of
+  Lemma~\ref{lem:hl-det}, the endpoint formulas and the identity behind
+  \eqref{eq:hl-gamma} in Lemma~\ref{lem:hl-endpoint}, formula \eqref{eq:hl-schw},
+  the affine bounds and identities \eqref{eq:hl-Dstar} in the proof of
+  Lemma~\ref{lem:hl-sign}, the solution of the linear system in
+  \eqref{eq:hl-fit-transport}, the formula for $\mathcal T$ in \eqref{eq:hl-p},
+  the invariance under the shift in Lemma~\ref{lem:hl-kr-local}, and the
+  formula for $1-\Pi'$ used in Section~\ref{sec:standard}.
+\item \emph{Section~\ref{sec:standard}.} The residues $A,B,C$; the formula for
+  $\omega$ and $-\omega'/\omega$; the identity $R_{*,x}/V_x=-C\omega$ and the
+  correction term in the case $B\ge C\theta^2$ of Theorem~\ref{thm:W1}; the
+  formulas for $d$, $z_c$ and \eqref{eq:W1-R0}; the integral formulas for $H_0$
+  and $H_0'$ and \eqref{eq:W1-T}; the expansion of $p_+$ for $A=0$; formulas
+  \eqref{eq:W2-QV} and \eqref{eq:W2-TV}; the correction term in the case
+  $B\ge C\theta^2$ of Theorem~\ref{thm:W2}; and the rational values in the remark
+  on non-convexity.
+\item \emph{Section~\ref{sec:cases}.} The coordinates on the saddle side and the
+  relation $mw=sj$; the factorization $4kn=(2kz-m)^2-\delta$ and the root order;
+  the weights in cases 3, 7, 11 and 12 and the identities $g=CW(z-z_f)$; the
+  identity for $\beta+tg$ in case~4 and the derivative of $U$; the factorizations
+  in case 11; the reflection formulas for the inner strip in case~12.
+\item \emph{The case division.} The script enumerates the position of $d$
+  relative to $0,S,B$ (seven possibilities), every order type of $(s,\eta,\xi,1)$
+  with $s<1$ and $\eta<\xi$, including all equalities, and the three possible
+  signs of $k$, $\delta$, $H_+$ and $T_B$. For each of the resulting $7371$
+  combinations it evaluates the conditions of the twelve cases and verifies that
+  exactly one of them holds. Some combinations are not realized by any system;
+  this does not matter, since the check covers a superset of the actual
+  parameter values.
+\end{enumerate}
+
+The command
+\begin{verbatim}
+python -B verify.py
+\end{verbatim}
+prints one line per group and stops with an error if any check fails. The checks
+use Python assertions, so the script must not be run with the \texttt{-O}
+option.

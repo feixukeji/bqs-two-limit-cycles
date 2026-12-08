@@ -1,0 +1,225 @@
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:cases}
+
+By Section~\ref{sec:reduction} we may assume the standing assumptions: system
+\eqref{eq:PQ} with $q>0$, $|c|<2$ and equilibria at heights $0<S<B$. By
+Lemma~\ref{lem:geometry} there are at most two nests and every periodic orbit
+belongs to exactly one of them. We show that, for every choice of the parameters,
+either each nest contains at most one periodic orbit, or one nest is empty and
+the other contains at most two. We divide the parameters into the twelve cases of
+Table~\ref{tab:cases}; Section~\ref{subsec:exhaust} shows that every parameter
+value belongs to exactly one case.
+
+\subsection{The standard coordinates for \texorpdfstring{$0<d<B$, $dE\ne0$}{0<d<B, dE≠0}}
+
+Assume $0<d<B$ and $dE\ne0$, so that $d\ne S$ by \eqref{eq:qE}. The antisaddles at
+heights $0$ and $B$ lie on different sides of the line $y=d$. We call the side
+that contains the saddle the \emph{saddle side} and the other one the
+\emph{opposite side}. Let $\sigma=\sgn(S-d)$, so that the saddle side is
+$\sigma(y-d)>0$, and on it put $\mathsf A=\sigma(y-d)>0$. Define
+$\ell,h,r>0$ as the distances from the line to the saddle, to the antisaddle on
+the saddle side and to the antisaddle on the opposite side:
+\[
+\begin{array}{lcccc}
+\toprule
+ & \sigma & \ell & h & r\\
+\midrule
+0<d<S & +1 & S-d & B-d & d\\
+S<d<B & -1 & d-S & d & B-d\\
+\bottomrule
+\end{array}
+\]
+Put $w_0=-\sigma dE$ and $k=\sigma c$. In both rows \eqref{eq:qE} gives
+$qw_0=r\ell h>0$ and $0<\ell<h$. In the coordinates \eqref{eq:G} on the saddle
+side ($u=\log\mathsf A$),
+\[
+g=\frac{(\mathsf A-h)(\mathsf A-\ell)(\mathsf A+r)}{\mathsf A},\qquad
+\beta=k\mathsf A-q+\frac{w_0}{\mathsf A}.
+\]
+On the opposite side, with $Z=|y-d|$, the gain is
+$\beta=-kZ-q-w_0/Z$. If $k\ge0$ this is negative, and Lemma~\ref{lem:dulac} with
+$J=0$ shows that \emph{the opposite nest is empty whenever $k\ge0$}.
+
+On the saddle side the orbits of the nest lie in $\mathsf A>\ell$ by
+Lemma~\ref{lem:geometry}. Put
+\[
+z=\frac{\mathsf A}h,\quad v=\frac{\dot{\mathsf A}}{h\mathsf A},\quad d\tau=\mathsf A\,dt,\quad
+s=\frac\ell h,\quad j=\frac rh,\quad m=\frac qh,\quad w=\frac{w_0}{h^2}.
+\]
+Then $0<s<1$, $j,m,w>0$, $mw=sj$, and on $z>s$
+\begin{equation}\label{eq:saddle-side}
+\frac{dz}{d\tau}=v,\qquad \frac{dv}{d\tau}=-g_1+b_1v,\qquad
+g_1=\frac{(z-1)(z-s)(z+j)}{z^2},\quad b_1=\frac{n(z)}{z^2},\quad n=kz^2-mz+w.
+\end{equation}
+If $k>0$ and $\delta:=m^2-4kw>0$, we write $n=k(z-\eta)(z-\xi)$; then
+$0<\eta<\xi$ since $m/k>0$ and $w/k>0$. In this case \eqref{eq:saddle-side} is
+equation \eqref{eq:standard}.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{rll}
+\toprule
+Case & Conditions & Opposite nest; saddle-side nest\\
+\midrule
+1 & $k>0$, $\delta\le0$ & empty; empty\\
+2 & $k>0$, $\delta>0$, $\xi\le s$ & empty; empty\\
+3 & $k>0$, $\delta>0$, $\eta\le s<\xi$ & empty; $\le1$ (Lemma~\ref{lem:oneroot})\\
+4 & $k>0$, $\delta>0$, $s<\eta$, $1\le\eta$ & empty; empty\\
+5 & $k>0$, $\delta>0$, $s<\eta<\xi<1$ & empty; $\le2$ (Theorem~\ref{thm:W2})\\
+6 & $k>0$, $\delta>0$, $s<\eta<1\le\xi$ & empty; $\le1$ (Theorem~\ref{thm:W1})\\
+7 & $k=0$ & empty; $\le1$ (Lemma~\ref{lem:oneroot})\\
+8 & $k<0$, $H_+>0$ & $\le1$; $\le1$ (Lemma~\ref{lem:branch8})\\
+9 & $k<0$, $H_+\le0$, $T_B>0$ & $\le1$ (Lemma~\ref{lem:branch9}); empty\\
+10 & $k<0$, $H_+\le0$, $T_B\le0$ & empty (Prop.~\ref{prop:nonpos-trace}); empty\\
+11 & $d\in\{0,S,B\}$ & each nest $\le1$\\
+12 & $d<0$ or $d>B$ & each nest $\le1$\\
+\bottomrule
+\end{tabular}
+\caption{The twelve cases. In cases 1--10 we assume $0<d<B$ and $dE\ne0$; all
+other conditions of each case are written in its row. In cases 8--10 the
+quantities $H_+$ and $T_B$ are computed in the normal form of
+Section~\ref{subsec:normal}; there the lower nest is the saddle-side nest and the
+upper nest is the opposite nest.}
+\label{tab:cases}
+\end{table}
+
+\subsection{Cases 1--7}
+
+In all these cases $k\ge0$, so the opposite nest is empty. It remains to bound
+the saddle-side nest, using \eqref{eq:saddle-side}, to which the lemmas of
+Section~\ref{sec:tools} apply with $z$ in place of $u$.
+
+\emph{Cases 1 and 2.} We have $4kn=(2kz-m)^2-\delta$. In case~1 this is
+nonnegative and vanishes at most at one point. In case~2 both factors of
+$n=k(z-\eta)(z-\xi)$ are positive on $z>s$. In both cases $b_1\ge0$ and $b_1$
+vanishes at most at one point, so Lemma~\ref{lem:dulac} with $J=0$ shows that
+the nest is empty.
+
+\emph{Case 3.} Apply Lemma~\ref{lem:oneroot} to \eqref{eq:saddle-side} with
+\[
+C=\frac{k(z-\eta)}{z^2},\quad z_f=1,\quad \zeta=\xi,\quad W=\frac{(z-s)(z+j)}{k(z-\eta)}.
+\]
+Since $z>s\ge\eta$, $C>0$ and $W>0$. The ratio $(z-s)/(z-\eta)$ is positive with
+derivative $(s-\eta)/(z-\eta)^2\ge0$, and $z+j$ is positive and strictly
+increasing, so $W'>0$. When $s=\eta$ the ratio is $1$ and no pole occurs in $z>s$.
+
+\emph{Case 4.} Keep $v$, put $u=\log z$, and multiply the resulting vector field
+by $z>0$ (a change of time). The restoring force
+becomes $g=zg_1$ and the gain $\beta=zb_1=kz-m+w/z$. Since $\eta\ge1$ and
+$\xi>\eta$, we have $w=k\eta\xi\ge k$; put $t=(w-k)/[(1-s)(1+j)]\ge0$ and take the
+constant $J=t$ in Lemma~\ref{lem:dulac}. Then
+\[
+\beta+tg=\beta(1)+(z-1)U(z),\qquad U(z)=k-\frac wz+t\Bigl(1-\frac sz\Bigr)(z+j).
+\]
+Here $\beta(1)=n(1)=k(1-\eta)(1-\xi)\ge0$, $U(1)=0$ and
+$U'=w/z^2+t(1+sj/z^2)>0$. So $\beta+tg>0$ for $z\ne1$, and the nest is empty; this
+includes $\eta=1$.
+
+\emph{Cases 5 and 6.} The saddle-side equation is \eqref{eq:standard} on $z>s$ with
+$s<\eta<\xi<1$ or $s<\eta<1\le\xi$, and Theorems~\ref{thm:W2} and~\ref{thm:W1}
+apply. They count all periodic orbits in $z>s$. Within the subcase $s<\eta<1$,
+the equality $\xi=1$ is included in case~6.
+
+\emph{Case 7.} Return to $u=\log\mathsf A$. With $k=0$ the gain is
+$\beta=-q(\mathsf A-w_0/q)/\mathsf A$, and Lemma~\ref{lem:oneroot} applies with
+$\epsilon=-1$ and
+\[
+C=\frac q{\mathsf A},\quad \zeta=\frac{w_0}q,\quad z_f=h,\quad
+W=\frac{(\mathsf A-\ell)(\mathsf A+r)}q,
+\]
+using $z=\mathsf A>\ell$ as the variable. Both factors of $W$ are positive and
+increasing.
+
+\subsection{Cases 8--10}
+
+Here $0<d<B$, $d\ne S$ and $k=\sgn(S-d)c<0$, which is the setting of
+Section~\ref{sec:transport}. In the normal form of Section~\ref{subsec:normal}
+the saddle is below the line, so the lower nest is the saddle-side nest and the
+upper nest is the opposite nest. The normal form has $q=1$; its quantities
+$d$, $a$, $h$ equal $h/q$, $\ell/q$, $r/q$ in terms of the distances defined
+above, and its coefficient $c$ equals $|c|$ for the original system.
+Case~8 is Lemma~\ref{lem:branch8}. In cases~9 and~10 the lower nest is empty by
+Lemma~\ref{lem:lower-empty}; the upper nest has at most one orbit in case~9 by
+Lemma~\ref{lem:branch9} and is empty in case~10 by
+Proposition~\ref{prop:nonpos-trace}.
+
+\subsection{Case 11: \texorpdfstring{$dE=0$}{dE=0}}
+
+By \eqref{eq:qE}, $dE=0$ exactly when $d\in\{0,S,B\}$, and then the line $y=d$ is
+invariant. An antisaddle on the line is not surrounded by any periodic orbit,
+because periodic orbits lie in open half-planes, and a half-plane without an
+antisaddle contains no periodic orbit. On a side $\sigma(y-d)>0$ put
+$z=\sigma(y-d)>0$ and $k=\sigma c$. Cancelling the factor $y-d$ in \eqref{eq:G}
+gives the restoring force $g=(z-z_f)(z-z_o)$ and the gain $\beta=kz-q$, with the
+following values for all sides that contain an antisaddle:
+\[
+\begin{array}{cccc}
+\toprule
+d & \sigma & z_f & z_o\\
+\midrule
+0 & + & B & S\\
+S & + & B-S & -S\\
+S & - & S & S-B\\
+B & - & B & B-S\\
+\bottomrule
+\end{array}
+\]
+In each row $z_f>\max(0,z_o)$, and by Lemma~\ref{lem:geometry} the nest lies in
+$z>\max(0,z_o)$. If $k\le0$, then $\beta<0$ and Lemma~\ref{lem:dulac} shows that
+the nest is empty. If $k>0$, Lemma~\ref{lem:oneroot} applies with $C=k$,
+$W=(z-z_o)/k$ and $\zeta=q/k$, since $W>0$ and $W_z=1/k>0$. So each nest has at
+most one periodic orbit.
+
+\subsection{Case 12: \texorpdfstring{$d<0$ or $d>B$}{d<0 or d>B}}
+
+If $d<0$, apply the change $(x,y)\mapsto(x-x_B/q,\ B-y)$ with $x_B=B(b+B)$ from
+Section~\ref{subsec:normal} (without the scaling); it maps $d$ to $B-d>B$ and $c$ to
+$-c$, and keeps the standing assumptions. So we may assume $d>B$. Then the
+half-plane $y>d$ contains no equilibrium. Below the line put $z=d-y$,
+$u=\log z$, $b_0=d-B$ and $a=d-S$, so $0<b_0<a<d$. By \eqref{eq:G},
+\[
+zg=(z-d)(z-a)(z-b_0),\qquad \beta=-cz-q+\frac{dE}z,\qquad dE<0 .
+\]
+The two nests lie in the strips $z>a$ (around height $0$) and $0<z<a$ (around
+height $B$). If $c\ge0$, then $\beta<0$ and both nests are empty by
+Lemma~\ref{lem:dulac}. Let $c<0$ and $k=-c>0$. Then
+$z\beta=k(z+\nu)(z-\xi)$ with $\nu,\xi>0$, because the product of the roots is
+$dE/k<0$. Put $C=k(z+\nu)/z$, so $\beta=C(z-\xi)$.
+
+On the outer strip $z>a$, Lemma~\ref{lem:oneroot} applies with $z_f=d$,
+$\zeta=\xi$ and $W=(z-a)(z-b_0)/[k(z+\nu)]$: the factor $(z-a)/(z+\nu)$ has
+derivative $(a+\nu)/(z+\nu)^2>0$ and $z-b_0$ is positive and increasing.
+
+On the inner strip $0<z<a$ write $g=CW_i(z-b_0)$ with
+$W_i=(d-z)(a-z)/[k(z+\nu)]>0$; here $W_i'<0$. Put $U=-u$ and reverse time, keeping
+the velocity variable. This gives restoring force $-g$ and gain $-\beta$ in the
+variable $U$. With $Z=e^U=1/z>1/a$,
+\[
+-\beta=(\xi zC)\Bigl(Z-\frac1\xi\Bigr),\qquad
+-g=(\xi zC)\,\frac{b_0W_i}\xi\Bigl(Z-\frac1{b_0}\Bigr).
+\]
+The new weight $b_0W_i/\xi$ is positive and strictly increasing in $Z$, and
+$1/b_0>1/a$, so Lemma~\ref{lem:oneroot} applies again. Each nest has at most one
+periodic orbit.
+
+\subsection{The cases are exhaustive and disjoint}\label{subsec:exhaust}
+
+The heights $0<S<B$ divide the possible positions of $d$ into four open intervals
+and three points. The three points form case~11 and the two outer intervals form
+case~12. On the two inner intervals ($dE\ne0$) we first split by the sign of $k$.
+For $k<0$ we split by the sign of $H_+$, and if $H_+\le0$ by the sign of $T_B$;
+these are cases 8, 9, 10. For $k=0$ we have case~7. For $k>0$ we split off
+$\delta\le0$ (case~1); otherwise we compare $s$ with $\xi$ and $\eta$ (cases 2
+and~3 and the remaining possibility $s<\eta$), and only when $s<\eta$ we compare
+$1$ with $\eta$ and $\xi$ (cases 4, 5, 6). Every equality is assigned to exactly
+one case. The script of Appendix~\ref{app:checks} also enumerates all order types
+of these comparisons and confirms that each falls into exactly one case.
+
+\subsection{Conclusion}
+
+In every case except case~5 each nest contains at most one periodic orbit, and
+there are at most two nests. In case~5 the opposite nest is empty and the
+saddle-side nest contains at most two periodic orbits. Hence system
+\eqref{eq:PQ} has at most two periodic orbits under the standing assumptions,
+and in particular at most two limit cycles. Together with the reduction in
+Section~\ref{sec:reduction}, this proves Theorem~\ref{thm:main}.

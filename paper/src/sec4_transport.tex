@@ -1,0 +1,327 @@
+\section{The case \texorpdfstring{$0<d<B$, $d\ne S$, $k<0$}{0<d<B, d≠S, k<0}}\label{sec:transport}
+
+In this section we assume $0<d<B$, $d\ne S$, and
+\[
+k:=\sgn(S-d)\,c<0 .
+\]
+The two antisaddles lie on different sides of the line $y=d$, and by
+\eqref{eq:qE} $E\ne0$.
+
+\subsection{A normal form}\label{subsec:normal}
+Divide $x$, $y$, $b$, $d$, $e$, $S$, $B$ by $q$ and multiply time by $q$; this makes
+$q=1$. If $d>S$, nothing else is done. If $d<S$, we also apply
+\[
+(x,y)\mapsto(x-x_B,\ B-y),\qquad x_B=B(b+B).
+\]
+A direct substitution shows that this keeps the form \eqref{eq:PQ} with $q=1$ and
+replaces $(b,c,d,e)$ by $(-b-2B,\ -c,\ B-d,\ e+2cB-x_B)$; the equilibrium heights
+become $0$, $B-S$, $B$. In both cases we obtain a system \eqref{eq:PQ} with
+\[
+q=1,\qquad 0<S<d<B,\qquad 0<c<2 .
+\]
+In the rest of this section $b,c,d,e,S,B$ denote the coefficients of this normal
+form. Note that it exchanges the roles of ``above'' and ``below'' when $d<S$
+originally. We put
+\[
+a=d-S,\quad h=B-d,\quad s=da,\quad t=d+a,\quad A=sh .
+\]
+From $L=-(S+B)$ and $D=SB$ in \eqref{eq:cubic} we get
+\[
+b=c+a-d-h,\qquad e=ah-cd,\qquad E=ah .
+\]
+On the line $y=d$ we have $\dot y=dE=A>0$. By Lemma~\ref{lem:geometry}, a
+periodic orbit below the line surrounds the equilibrium at height $0$ and lies in
+$y<S$; a periodic orbit above the line surrounds the equilibrium at height $B$ and
+lies in $y>d$. We call these the lower and the upper nest.
+
+Put $z=y-d$, $u=\log|z|$ and $v=\dot y/z$. By \eqref{eq:G},
+\begin{equation}\label{eq:normal-lienard}
+\dot u=v,\qquad \dot v=K(z)v-g(z),\qquad
+K(z)=cz-1-\frac Az,\qquad g(z)=\frac{(z-h)(z+d)(z+a)}{z}.
+\end{equation}
+The traces of the Jacobian at the saddle ($z=-a$) and at the upper antisaddle
+($z=h$) are
+\[
+T_S=K(-a)=dh-1-ca,\qquad T_B=K(h)=ch-1-s .
+\]
+We also put
+\[
+H_+=t^2h-t-cs .
+\]
+One checks the identity
+\begin{equation}\label{eq:TS-identity}
+-t^2T_S=at+ca^2(2d+a)-dH_+ .
+\end{equation}
+
+The three cases $H_+>0$; $H_+\le0$ and $T_B>0$; $H_+\le0$ and $T_B\le0$ are
+treated in Sections~\ref{subsec:branch8}, \ref{subsec:branch9}
+and~\ref{subsec:branch10}.
+
+\subsection{The case \texorpdfstring{$H_+>0$}{H+>0}}\label{subsec:branch8}
+
+\begin{lemma}\label{lem:branch8}
+If $H_+>0$, each nest contains at most one periodic orbit.
+\end{lemma}
+
+\begin{proof}
+Let $r>0$ be the positive root of $r+cr^2=A$ and put $\nu=r+1/c$. Then
+$zK(z)=cz^2-z-A=c(z+r)(z-\nu)$.
+
+\emph{Upper nest.} Here $Z=z>0$, $u=\log Z$, and \eqref{eq:normal-lienard} has the
+form of Lemma~\ref{lem:oneroot} with
+\[
+C(Z)=\frac{c(Z+r)}{Z},\quad \zeta=\nu,\quad z_f=h,\quad
+W(Z)=\frac{(Z+d)(Z+a)}{c(Z+r)} .
+\]
+Both $C$ and $W$ are positive. The derivative of $W$ multiplied by $c(Z+r)^2$ is
+$Z^2+2rZ+rt-s$, so $W'>0$ as soon as $rt>s$. Now
+\[
+A-\frac st-c\Bigl(\frac st\Bigr)^2=\frac{sH_+}{t^2}>0,
+\]
+and $x\mapsto x+cx^2$ is increasing on $x>0$; hence $r>s/t$.
+
+\emph{Lower nest.} Here $Z=-z>a$ and $u=\log Z$. In terms of $Z$,
+\[
+K=-\frac{c(Z-r)(Z+\nu)}{Z},\qquad g=\frac{(Z+h)(Z-d)(Z-a)}{Z},
+\]
+so the gain is $-C(Z)(Z-r)$ and the restoring force is $C(Z)W(Z)(Z-d)$ with
+\[
+C(Z)=\frac{c(Z+\nu)}{Z},\quad \zeta=r,\quad z_f=d,\quad
+W(Z)=\frac{(Z-a)(Z+h)}{c(Z+\nu)} .
+\]
+Again $C,W>0$. The factor $(Z-a)/(Z+\nu)$ has derivative
+$(a+\nu)/(Z+\nu)^2>0$ and the factor $(Z+h)/c$ is positive and increasing, so
+$W'>0$. Lemma~\ref{lem:oneroot} applies to both nests.
+\end{proof}
+
+\subsection{The lower nest when \texorpdfstring{$H_+\le0$}{H+<=0}}
+
+\begin{lemma}\label{lem:lower-empty}
+If $H_+\le0$, then $T_S<0$ and the lower nest is empty.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:TS-identity}, $-t^2T_S\ge at+ca^2(2d+a)>0$. Orbits of the lower nest
+lie in $z<-a$. There $K'(z)=c+A/z^2>0$, so $K(z)<K(-a)=T_S<0$. The divergence of
+\eqref{eq:normal-lienard} is $K$, and Lemma~\ref{lem:dulac} with $J=0$ shows that
+there is no periodic orbit.
+\end{proof}
+
+\subsection{The upper nest when \texorpdfstring{$H_+\le0$ and $T_B>0$}{H+<=0 and TB>0}}\label{subsec:branch9}
+
+\begin{lemma}\label{lem:branch9}
+If $H_+\le0$ and $T_B>0$, the upper nest contains at most one periodic orbit.
+\end{lemma}
+
+\begin{proof}
+We use the slope $w=x/y$, which is defined in $y>d>0$. The equilibria have
+$x=y(b+y)$, so their slopes are $b+y$. Put
+\[
+w_S=b+S=c-h,\qquad w_B=b+B=c+a,
+\]
+\[
+L(w)=1-cw+w^2,\qquad N(w)=b-(1+e)w-dw^2 .
+\]
+Since $|c|<2$, $L(w)=(w-c/2)^2+1-c^2/4>0$. A direct computation gives
+\[
+\dot w=N(w)+L(w)\,y,\qquad \frac{d}{dt}\log y=dw+e+(c-w)y .
+\]
+At an equilibrium of height $y_0$ and slope $w_0$ we have
+$N(w_0)=-y_0L(w_0)$. On the line $w=w_S$ this gives $\dot w=L(w_S)(y-S)>0$ for
+$y>d$. A periodic orbit of the upper nest cannot cross this line and must
+surround the equilibrium of slope $w_B>w_S$, so it lies in $w>w_S$.
+
+Choose a positive function $J$ on $\R$ with $J'/J=(c-w)/L$, where the prime is
+the derivative in $w$. Put $V=\log(y/J(w))$ and change time by $d\tau=LJ\,dt$.
+The inverse change is $y=J(w)e^V$, $x=wy$, with Jacobian $y^2>0$, and the time
+change is positive. Using the identity
+\[
+(dw+e)L-(c-w)N=-(w-w_S)(w-w_B)
+\]
+we obtain, with primes now denoting $d/d\tau$,
+\[
+w'=e^V-F(w),\qquad V'=-g_1(w),\qquad
+F=-\frac{N}{LJ},\qquad g_1=\frac{(w-w_S)(w-w_B)}{L^2J}.
+\]
+This system is smooth on $(w_S,\infty)\times\R$, and the image of the upper
+nest lies there. Since $(LJ)'/(LJ)=w/L$, differentiation in $w$ gives
+\[
+\frac{F'}{g_1}=\frac{wN-LN'}{(w-w_S)(w-w_B)},\qquad
+\Bigl(\frac{F'}{g_1}\Bigr)'
+=d-\frac{T_S\,L(w_S)}{(h+a)(w-w_S)^2}+\frac{T_B\,L(w_B)}{(h+a)(w-w_B)^2}.
+\]
+By Lemma~\ref{lem:lower-empty}, $T_S<0$; together with $d>0$ and $T_B>0$ all
+three terms are positive. At $w_B$ we have $N(w_B)=-BL(w_B)$ and
+$F'(w_B)=-T_B/(LJ)(w_B)<0$.
+
+We apply Lemma~\ref{lem:zhang} on $I=(w_S,\infty)$ with $w_*=w_B$ and
+$\psi(V)=e^V$. Then $\psi'>0$ on $\R$,
+$(w-w_B)g_1=(w-w_S)(w-w_B)^2/(L^2J)>0$ for $w\ne w_B$, and
+$F'(w_B)\,(F'/g_1)'<0$. So the upper nest contains at most one periodic orbit,
+and if it exists it is attracting with multiplier different from one.
+\end{proof}
+
+For comparison with Coppel's formulation (Remark~\ref{rem:coppel}), put, in
+the same time $\tau$,
+\begin{gather*}
+X=w-w_B,\qquad Y=\log F(w_B)-V,\\
+F_c(X)=F(w_B)-F(w),\qquad \phi(Y)=F(w_B)(1-e^{-Y}),\qquad g_c(X)=g_1(w).
+\end{gather*}
+Then $X'=F_c(X)-\phi(Y)$ and $Y'=g_c(X)$. Here $F(w_B)=B/J(w_B)>0$, so
+$\phi(0)=0$ and $\phi'>0$ on $\R$; moreover $Xg_c(X)>0$ for $X\ne0$,
+$f_c(0)=-F'(w_B)>0$, and $(f_c/g_c)'=-(F'/g_1)'<0$ on both sides of $0$.
+
+\subsection{The upper nest when \texorpdfstring{$T_B\le0$}{TB<=0}}\label{subsec:branch10}
+
+\begin{proposition}\label{prop:nonpos-trace}
+If $T_B\le0$, the upper nest is empty.
+\end{proposition}
+
+The proposition does not need any assumption on $H_+$; in the case division we
+use it only when $H_+\le0$.
+
+The proof compares the two sides of a periodic orbit at points of equal
+potential. We work in the coordinates \eqref{eq:normal-lienard} with $z>0$ and
+write
+\[
+V(z)=(z+d)(z+a)=z^2+tz+s .
+\]
+The function
+\[
+G(z)=\frac{z^2}2+(t-h)z+(s-th)\log z+\frac Az
+\]
+satisfies $dG/du=g$. It tends to $+\infty$ as $z\to0^+$ and as $z\to\infty$, and
+$z=h$ is its only critical point, a nondegenerate minimum. Hence for every
+$\epsilon>0$ there is exactly one pair $i<h<j$ with
+$G(i)=G(j)=G(h)+\epsilon$. For such a pair put
+\[
+l=i+j,\quad n=ij,\quad \lambda=\frac{j-i}{\log(j/i)},\quad
+D_p=\frac1{g(j)}-\frac1{g(i)}>0,
+\]
+\[
+X=\frac{j/g(j)-i/g(i)}{D_p},\qquad
+Y=A\,\frac{1/(jg(j))-1/(ig(i))}{D_p},\qquad
+U=\frac{j-i}{V(i)V(j)D_p}>0 .
+\]
+Since $g(i)<0<g(j)$, $X$ is a weighted average of $i$ and $j$ with positive
+weights, and $Y>0$. Bringing to a common denominator, and dividing the equation
+$G(j)-G(i)=0$ by $j-i$, we get
+\begin{equation}\label{eq:E-identities}
+X-h=(s-n)U,\qquad Y-s=s(l+t)U,\qquad
+\frac An=\frac l2+t-h+\frac{s-th}{\lambda}.
+\end{equation}
+
+\begin{lemma}\label{lem:E1}
+If $T_B\le0$, then for every $\epsilon>0$
+\begin{equation}\label{eq:E1}
+\frac Kg(j)-\frac Kg(i)=D_p\,(cX-1-Y)<0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The equality in \eqref{eq:E1} is immediate from the definitions. For the
+inequality we replace the coefficient $c$ by a variable $C>0$ and study the sign
+of $CX-1-Y$, keeping $i,j,d,a,h$ fixed. Only this scalar expression depends on
+$C$: the pair $i,j$ is fixed, and no system or periodic orbit is considered for
+other values of $C$.
+
+\emph{Step 1: if $Ch=1+s$ and $0<C\le2$, then $CX-1-Y<0$.} Suppose
+$CX-1-Y\ge0$. By the first two identities in \eqref{eq:E-identities} and
+$Ch=1+s$, this means $C(s-n)\ge s(l+t)$. Hence $w:=n/s$ satisfies $0<w<1$ and
+$l+t\le C(1-w)\le2(1-w)$. In particular $t<2(1-w)$ and $l+2t<4(1-w)$. Using
+$A=sh$, $n=ws$ and the third identity,
+\[
+(1+s)\Bigl(1+\frac1w\Bigr)\le 2h\Bigl(1+\frac1w\Bigr)
+=l+2t+\frac{2s-2th}{\lambda}
+\le l+2t+\frac{2s-(1+s)t}{\lambda}\le l+2t<4(1-w).
+\]
+Here we used $2h\ge1+s$ (from $Ch=1+s$ and $C\le2$) twice, and then
+$t\ge2\sqrt s$ and $1+s\ge2\sqrt s$, which give $2s-(1+s)t\le-2s<0$. But
+$(1+s)(1+1/w)>1+1/w$ and $1+1/w-4(1-w)=1+(2w-1)^2/w>0$, a contradiction.
+
+\emph{Step 2: if $C=2$ and $2h\le1+s$, then $2X-1-Y<0$.} If $n\ge s$, then
+$X\le h$ and $Y>s$ by \eqref{eq:E-identities}, so $2X-1-Y<2h-1-s\le0$. Let
+$n<s$. Then $X>h$ and
+\[
+\frac{Y-s}{X-h}=\frac{s(l+t)}{s-n}>l .
+\]
+To compare $l$ with $X$, write $p=-g(i)>0$ and $m=g(j)>0$, so that
+$X=(jp+im)/(p+m)$. The identity
+\[
+\frac{d}{dz}\bigl\{(z-h)g(z)-2hG(z)\bigr\}=(z-h)^2\Bigl(3+\frac{2t}z+\frac s{z^2}\Bigr)
+\]
+integrated over $[i,j]$ gives $(j-h)m>(h-i)p$, which is equivalent to $l>X+h$.
+Hence $Y-s>l(X-h)>X^2-h^2$, that is, $Y-X^2>s-h^2$. If $h^2\le s$, then $Y>X^2$
+and $2X-1-Y<-(X-1)^2\le0$.
+
+Let $h^2>s$. Then $th\ge2h\sqrt s>s$. Writing $g=z^2+(t-h)z+(s-th)-A/z$ and
+$g_u=z\,dg/dz$, and eliminating $A/n$ by \eqref{eq:E-identities},
+\[
+\frac{g_u(j)-g_u(i)}{j-i}=2l+t-h-\frac An=\frac{3l}2+\frac{th-s}{\lambda}>0 .
+\]
+On each of the two branches $z=i(\epsilon)$ and $z=j(\epsilon)$ we have
+$d(g^2)/d\epsilon=2g_u$. Integrating from $\epsilon=0$ gives $m>p$, hence
+$l>2X$. Then $Y-s>2X(X-h)$, that is,
+\[
+Y-X^2>s-h^2+(X-h)^2 .
+\]
+If $Y>X^2$ we conclude as before. It remains to treat $Y\le X^2$. Then
+$h<X<h+\sqrt{h^2-s}$. Multiply $i,j,d,a,h$ by a constant $\varrho>0$. The ratios
+$z/h$ do not change, $g$ and the potential differences are multiplied by
+$\varrho^2$, so $i,j$ remain at equal potential, and $X,Y$ become
+$\varrho X,\varrho^2Y$. Put
+\[
+P_\varrho=2\varrho X-1-\varrho^2Y,\qquad T_\varrho=2\varrho h-1-\varrho^2s .
+\]
+Let $u_0=\sqrt{h^2-s}<h$. The roots of $T_\varrho$ are
+$\varrho_\pm=1/(h\mp u_0)$. At $\varrho=\varrho_\pm$ the scaled data satisfy
+$2(\varrho h)=1+\varrho^2s$, so Step~1 with $C=2$ gives $P_\varrho<0$. At
+$\varrho=1/X$, which lies strictly between $\varrho_-$ and $\varrho_+$, we have
+$P_{1/X}=1-Y/X^2\ge0$. Since $Y>0$, $P_\varrho$ is a concave quadratic in
+$\varrho$, so the set where $P_\varrho\ge0$ is an interval; it contains $1/X$
+and not $\varrho_\pm$, so it lies strictly between $\varrho_-$ and $\varrho_+$.
+The assumption $2h\le1+s$ says $T_1\le0$, so $\varrho=1$ is not strictly between
+the roots. Hence $P_1<0$.
+
+\emph{Step 3: the actual coefficient.} We have $0<c<2$ and $T_B\le0$, that is,
+$ch\le1+s$. The points $i,j$ and the numbers $X,Y$ do not depend on $c$, and
+$CX-1-Y$ is increasing in $C$. Raising $C$ from $c$ to $\min(2,(1+s)/h)$ brings
+us to Step~1 or Step~2. Hence $cX-1-Y<0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:nonpos-trace}]
+Suppose the upper nest contains a periodic orbit $\Gamma$. The half-lines
+$\{u=\log h,\ v>0\}$ and $\{u=\log h,\ v<0\}$ start at the only equilibrium
+inside $\Gamma$ and go to infinity, and on each of them all crossings have the
+same direction. So, as in the proof of Lemma~\ref{lem:oneroot}, $\Gamma$ meets
+each of them exactly once. To the right of $u=\log h$, every point of $\Gamma$
+with $v=0$ has $\dot v=-g<0$, and to the left it has $\dot v>0$; so $\Gamma$ has
+exactly one turning point on each side.
+
+Start at the crossing of $\Gamma$ with $\{v>0\}$ and follow the two arcs of
+$\Gamma$ with $v>0$ on either side of $u=\log h$. Parametrize them by the
+potential difference $\epsilon$, so that they pass through the points with $z=i$
+and $z=j$, and write $v_i(\epsilon)$, $v_j(\epsilon)$. We stop at the first
+value of $\epsilon$ at which one of the arcs reaches its turning point. Since
+$dv/du=K-g/v$ and $d\epsilon=g\,du$,
+\[
+\frac{dv}{d\epsilon}=\frac Kg-\frac1v,
+\]
+so $\mathcal D=v_j-v_i$ satisfies
+\[
+\mathcal D'=\frac Kg(j)-\frac Kg(i)+\frac{\mathcal D}{v_jv_i},\qquad \mathcal D(0)=0 .
+\]
+Near $\epsilon=0$ the factor $1/(v_jv_i)$ is bounded and $K/g=O(\epsilon^{-1/2})$
+is integrable. With an integrating factor, \eqref{eq:E1} gives $\mathcal D<0$ for
+$\epsilon>0$, and then $\mathcal D'<0$. Hence the right arc reaches its turning
+point first, and the potential level of the right turning point is strictly
+smaller than that of the left one (if they were reached at the same level,
+$\mathcal D$ would return to zero).
+
+Now do the same with the two arcs with $v<0$, starting at the crossing with
+$\{v<0\}$. The product $v_jv_i$ is again positive and the same argument gives
+$\mathcal D<0$ and $\mathcal D'<0$. Now $|v_j|>|v_i|$, so the left arc reaches
+its turning point first, and the left turning point has the smaller potential
+level. Both comparisons concern the same two turning points of $\Gamma$, which is
+a contradiction. This also covers $T_B=0$.
+\end{proof}

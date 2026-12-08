@@ -1,0 +1,1097 @@
+\section{Half-orbits of Li\'enard systems}\label{sec:halforbits}
+
+This section develops the comparison method of Cao, Chen and Tang~\cite{CCT}
+for Li\'enard systems. Its results are used only in Section~\ref{sec:standard}.
+We cut a periodic orbit along the $y$-axis into two half-orbits. On each side
+we use the potential as the independent variable; a half-orbit then becomes an
+arc of a scalar equation, and we describe the arc by the half-width and the
+relative midpoint of its two endpoints. Arcs are compared with arcs of model
+equations whose Li\'enard primitive, written as a function of the potential, is
+an affine or quadratic polynomial.
+
+The letters used in this section ($s,t,h,r,M,q,v,A,B,P,Q,R,S,W,C,\dots$) have
+the meaning given here and are unrelated to the same letters in other sections.
+
+\medskip
+\noindent\textbf{Basic hypotheses.} Let $-\infty\le a<0<b\le\infty$,
+$I=(a,b)$, $I_-=(a,0)$, $I_+=(0,b)$. We assume $F,g\in C(I)$, $F(0)=g(0)=0$,
+$xg(x)>0$ for $x\ne0$, and $F\in C^1(I_-\cup I_+)$. We write $f=F'$ and
+$G(x)=\int_0^xg$. We count nonconstant periodic orbits in the strip $I\times\R$
+of the system
+\begin{equation}\label{eq:hl-system}
+\dot x=y-F(x),\qquad \dot y=-g(x).
+\end{equation}
+
+\begin{proposition}[fixed curvature criterion]\label{prop:K}
+Assume the basic hypotheses. If there is a real number $K$ such that
+$f/g-KG$ is strictly increasing on each of $I_-$ and $I_+$, then
+\eqref{eq:hl-system} has at most one periodic orbit in $I\times\R$, and if it
+exists it is hyperbolic and attracting. If $f/g-KG$ is strictly decreasing on
+each of $I_-$ and $I_+$, there is at most one periodic orbit, and if it exists it
+is hyperbolic and repelling.
+\end{proposition}
+
+The proof is given in Section~\ref{subsec:hl-fixed}.
+
+\subsection{Half-orbits and the return map}
+
+\begin{lemma}\label{lem:hl-potential}
+Assume the basic hypotheses. Put $U_-=\lim_{x\to a^+}G(x)$ and
+$U_+=\lim_{x\to b^-}G(x)$. On each side use $u=G(x)\in(0,U_\pm)$ as coordinate,
+let $x_\pm$ be the inverse branches, and put
+\[
+\phi_\pm(u)=F(x_\pm(u)),\qquad k_\pm=\phi_\pm'=(f/g)\circ x_\pm,\qquad
+\phi_\pm(0)=0 .
+\]
+Orbits of \eqref{eq:hl-system} are locally unique away from the origin. If
+$xF(x)\ge-Lx^2$ or $xF(x)\le Lx^2$ holds near $0$ for some $L\ge0$, then no
+nonconstant periodic solution passes through the origin. One of these bounds
+holds under the hypothesis of Proposition~\ref{prop:K}, and also if $k_+$ is
+convex and $k_-$ concave, or $k_+$ concave and $k_-$ convex.
+\end{lemma}
+
+\begin{proof}
+Since $G'=g$ is negative on $I_-$ and positive on $I_+$, both inverse branches
+are $C^1$; the branch $x_-$ is decreasing. Away from the $y$-axis we may use $y$
+as the independent variable:
+\begin{equation}\label{eq:hl-uy}
+u_y=\phi(u)-y,\qquad \frac{dt}{dy}=-\frac1{g(x_\pm(u))}.
+\end{equation}
+The first right-hand side is $C^1$ in $u$ and the second is continuous. Near a
+point $(0,y_0)$ of the axis with $y_0\ne0$ we use $dy/dx=g(x)/(F(x)-y)$ and
+$dt/dx=1/(y-F(x))$; on a small rectangle the denominators stay away from zero, and
+the first right-hand side has continuous bounded $y$-derivatives of all orders.
+So solutions are unique, the solution between two fixed $x$-sections depends
+smoothly on its initial ordinate, and the crossing time is finite. Off the axis
+$y$ is strictly monotone along orbits, and near $(0,y_0)$ the coordinate $x$ is
+strictly monotone. These local charts, together with the time integrals above,
+give local topological flow boxes.
+
+Assume the first bound and put $H_0=F+Lx$, $w=y+Lx$. Since $xH_0\ge0$, the
+function
+\[
+\mathcal V=G(x)+L\int_0^xH_0(\sigma)\,d\sigma+\frac{w^2}2
+\]
+is positive definite, and along \eqref{eq:hl-system}
+$\dot{\mathcal V}=-gH_0-LH_0^2+Lw^2\le2L\mathcal V$. Hence a solution that is at
+the origin at some time stays there for all later times. The change
+$(t,y)\mapsto(-t,-y)$ replaces $F$ by $-F$ and gives uniqueness in backward time
+under the second bound. Uniqueness in one time direction is incompatible with a
+nonconstant periodic solution through the origin.
+
+Under the increasing hypothesis of Proposition~\ref{prop:K}, $f/g-KG$ is bounded
+above near $0$ on the right and bounded below near $0$ on the left. Multiplying
+by the bounded function $g$ and using its sign gives $f\le L$ near $0$.
+Integrating over intervals that do not touch $0$ and using $F(0)=0$ gives
+$xF\le Lx^2$. In the decreasing case the signs are reversed. If $k_+$ is convex,
+take $0<u<u_0<u_1<U_+$; the secant inequality
+$k_+(u)\ge k_+(u_0)+(u-u_0)\bigl(k_+(u_1)-k_+(u_0)\bigr)/(u_1-u_0)$ gives a finite
+lower bound near $0$. If $k_-$ is concave it has an upper bound near $0$. Then
+$f\ge-L$, which gives the first bound. In the opposite case replace $F$ by $-F$.
+\end{proof}
+
+We now study one branch. Let $0<U\le\infty$ and let $\phi\in C([0,U))\cap
+C^j((0,U))$ with $\phi(0)=0$, where $j\in\{1,2\}$ (for smooth $\phi$ any finite $j$
+may be used). Write $k=\phi'$. Arcs are solutions of $u_y=\phi(u)-y$. For a
+\emph{top level} $0<t<U$ let $u(y;t)$ be the solution with $u(\phi(t);t)=t$; at
+$y=\phi(t)$ it has a maximum. For a \emph{base level} $0\le h<t$ let $A<B$ be the
+two values of $y$ with $u(y;t)=h$, when they exist, and put
+\[
+r=\frac{B-A}2,\qquad M=\frac{B+A}2-\phi(h),\qquad q=r^2-M^2,\qquad v=M_r .
+\]
+We call $r$ the \emph{half-width} and $M$ the \emph{relative midpoint} of the
+arc; for brevity we often say midpoint. Note that $t$ is a level of the
+potential, not the time. Here $M_r$ is the derivative with respect to $r$ at
+fixed $h$, and $D$ denotes the derivative with respect to $h$ along a fixed top
+level $t$.
+
+\begin{lemma}\label{lem:hl-top}
+For every $0<h<t$ both endpoints $A<B$ exist and
+\begin{equation}\label{eq:hl-top}
+|M|<r,\quad |v|<1,\quad r_t>0,\qquad
+Dr=-\frac rq,\quad DM=\frac Mq-k(h),\qquad r^2\ge2(t-h).
+\end{equation}
+For fixed $h>0$ the attained half-widths form an open interval with left end $0$,
+and $M$ is jointly $C^j$ in $(h,r)$ on the open set of positive base levels.
+On the axis $h=0$ we only use \emph{transversal} tops, those with
+$A(0,t)<0<B(0,t)$. The set $I_\phi$ of their half-widths is empty or an open
+interval; on it $M(0,\cdot)$ is $C^j$, $|M|<r$ and $|M_r|<1$. As $h\downarrow0$,
+the functions $M,\partial_rM,\dots,\partial_r^jM$ converge to their values at
+$h=0$, locally uniformly on compact subintervals of $I_\phi$.
+\end{lemma}
+
+\begin{proof}
+From $u_{yy}=k(u)u_y-1$, every critical point of $u(\cdot;t)$ is a strict
+nondegenerate maximum, so $u$ is monotone on each side of the top. If one side
+stayed in $[h,t]$ forever, the solution could be continued at finite $y$, and for
+unbounded $|y|$ the equation $u_y=\phi(u)-y$ would contradict $u\ge h$. So each
+side crosses the level $h$ exactly once, and $A<\phi(h)<B$. Let
+$\xi=\partial_tu$. Then $\xi_y=k(u)\xi$ and $\xi(\phi(t))=1$, where we used
+$u_y=0$ at the top. Implicit differentiation gives
+\[
+A_t=-\frac{\xi(A)}{r-M}<0,\quad B_t=\frac{\xi(B)}{r+M}>0,\quad
+A_h\big|_t=\frac1{r-M},\quad B_h\big|_t=-\frac1{r+M}.
+\]
+Hence $v=(B_t+A_t)/(B_t-A_t)$, and \eqref{eq:hl-top} follows; the last inequality
+comes from $D(r^2)=-2r^2/q\le-2$. As $t\downarrow h$ the two endpoints merge at
+the top, by nondegeneracy of the maximum.
+
+For positive levels, the right-hand side $\phi(u)-y$ and the initial point
+$(\phi(t),t)$ are $C^j$, so $u(y;t)$ is jointly $C^j$ in $(y,t)$. At the two
+endpoints $u_y\ne0$, and the implicit function theorem applied to $u(y;t)=h$
+shows that $A,B$ are jointly $C^j$ in $(h,t)$. To distinguish the two
+parametrizations write $w(h,t)=(B-A)/2$ and $m(h,t)=(B+A)/2-\phi(h)$. Since
+$w_t>0$, the map $(h,t)\mapsto(h,w)$ has a local $C^j$ inverse; let $t(h,r)$ be
+its second component. Then $M(h,r)=m(h,t(h,r))$ is jointly $C^j$; in particular
+for $j=2$, $M_r$ is jointly $C^1$. For a smooth model defined on the whole real
+line only $h<t$ is needed, and by \eqref{eq:hl-top} every $r>0$ is attained,
+either by fixing $h$ and letting $t\to+\infty$ or by fixing $t$ and letting
+$h\to-\infty$.
+
+Fix a top and put $c_0=\max_{[0,t]}|\phi|$. Integrating $u_y\le c_0-y$ for
+$y>c_0$ and $u_y\ge-c_0-y$ for $y<-c_0$ gives $|A|,|B|\le c_0+\sqrt{2t}$. As the
+base level decreases, the endpoints move outward monotonically, so the limits at
+$h=0$ exist and $A(0,t)\le0\le B(0,t)$. The order of the endpoints in $t$ passes
+to the axis, so the set of transversal tops is closed upward in $(0,U)$. Let
+$y_0\ne0$ be a limit endpoint. Choose $\delta,\eta>0$ with
+$|\phi(u)-Y|\ge m_0>0$ on $[0,\delta]\times(y_0-\eta,y_0+\eta)$, and shrink
+$\delta$ so that $\delta/m_0<\eta/2$. Nearby solutions starting at $u=\delta$
+in the inner half of this rectangle satisfy
+\[
+Y_u=\frac1{\phi(u)-Y},\qquad
+Y_t(u)=Y_t(\delta)\exp\int_\delta^u\bigl(\phi(\varsigma)-Y(\varsigma)\bigr)^{-2}d\varsigma .
+\]
+The exponential factor lies between $e^{-\delta/m_0^2}$ and $1$. So
+transversality is an open condition, and both strict signs of $A_t,B_t$ pass to
+the axis. When both endpoints are transversal, $r_t(0,t)>0$; hence the
+transversal tops form an open interval or the empty set, and so do their
+half-widths.
+
+Write $p(u,Y)=1/(\phi(u)-Y)$. On the rectangle above, $p$ and all its
+$Y$-derivatives are continuous and bounded, and $Y(\delta,t)$ is $C^j$ in $t$.
+For $j\ge2$, $(Y_{tt})_u=p_YY_{tt}+p_{YY}Y_t^2$ with initial value
+$Y_{tt}(\delta,t)$, and the variation of constants formula shows that $Y_{tt}$ is
+jointly continuous in $(u,t)$ on the closed strip including $u=0$. In general the
+variational equation of order $\ell$ has the same linear coefficient $p_Y$ and an
+inhomogeneous term built from $Y$-derivatives of $p$ and lower variations, so the
+same conclusion holds for $1\le\ell\le j$. Therefore $w,m$ and their pure
+$t$-derivatives up to order $j$ extend continuously to the axis; for $\phi(h)$
+only continuity is used.
+
+Given a compact interval $K\subset I_\phi$, choose transversal tops $t_0<t_1$ with
+$K\subset(w(0,t_0),w(0,t_1))$. Covering the endpoint arcs for $[t_0,t_1]$ by
+finitely many rectangles we may take a common $\delta>0$. By the continuity just
+proved and $w_t>0$ on the axis, after shrinking $\delta$ the function $w_t$ has a
+positive lower bound on $[0,\delta]\times[t_0,t_1]$, and the image of every
+$w(h,\cdot)$ contains $K$. On $[0,\delta]\times K$ the unique root $t(h,r)$ of
+$w(h,t)=r$ is jointly continuous, since every limit point in $[t_0,t_1]$ of the
+roots along a convergent sequence $(h,r)$ solves the limit equation. Hence
+$w_t$, and $w_{tt}$ when $j\ge2$, are jointly continuous at $(h,t(h,r))$.
+Differentiating at fixed $h$,
+\[
+M_r=\frac{m_t}{w_t},\qquad M_{rr}=\frac{m_{tt}w_t-m_tw_{tt}}{w_t^3}\quad(j\ge2),
+\]
+evaluated at $(h,t(h,r))$; for $h=0$ these are the derivatives of the axis
+functions. Higher derivatives are obtained by applying $w_t^{-1}\partial_t$
+repeatedly. All these expressions are continuous on the closed strip, which gives
+the uniform convergence on $K$ as $h\downarrow0$.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-match}
+Assume the basic hypotheses, and assume that solutions through the origin are
+unique in at least one time direction. Let $J=I_{\phi_+}\cap I_{\phi_-}$ and
+$\Delta(r)=M_+(0,r)-M_-(0,r)$. Periodic orbits of \eqref{eq:hl-system} in
+$I\times\R$ correspond one-to-one to zeros of $\Delta$ in $J$; each of them
+surrounds the origin, and isolated orbits correspond to isolated zeros. At a zero
+the return map has derivative
+\begin{equation}\label{eq:hl-return}
+\Pi'=\frac{(1-v_+)(1+v_-)}{(1+v_+)(1-v_-)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Along a periodic solution $\int g(x(t))\,dt=0$, so it visits both sides of the
+axis. It avoids the origin, so all its crossings of the axis are transversal;
+by compactness and local isolation there are finitely many per period. A right
+half moves in time from an endpoint $B_+$ on the positive axis to an endpoint
+$A_+$ on the negative axis, and a left half moves from $A_-$ to $B_-$. Each half
+return is strictly decreasing in the ordinate of its starting point, by the
+derivatives in Lemma~\ref{lem:hl-top}, so their composition is strictly
+increasing. Hence the map that sends a crossing of the positive axis to the
+next one permutes the finite set of crossing ordinates on the positive axis and
+is strictly increasing for their usual order, so it fixes each of them. The orbit
+therefore closes after one right half and one left half.
+Conversely, $\Delta=0$ gives the same pair $A=M-r$, $B=M+r$ on both sides; the
+two halves join uniquely, in the time coordinate of Lemma~\ref{lem:hl-potential},
+and the total time is finite. Each half is the graph of the single-valued function
+$x_\pm(u(y))$ over $A<y<B$, on its own side of the axis, and the region between the
+two graphs is a bounded open set containing $(0,0)$.
+
+Fix a matching value $r_0$ and take a small section on $\{x=0,\ y>0\}$ through
+$B_0=B_+(r_0)$, parametrized by the ordinate. Put
+$A_\pm(r)=M_\pm(0,r)-r$ and $B_\pm(r)=M_\pm(0,r)+r$. By Lemma~\ref{lem:hl-top},
+$B_\pm'=1+v_\pm>0$ and $A_\pm'=v_\pm-1<0$. After shrinking the section so that the
+first half lands in the domain of the second, the first return map is
+\[
+\Pi=(B_-\circ A_-^{-1})\circ(A_+\circ B_+^{-1}).
+\]
+Both half returns are local $C^1$ diffeomorphisms, and $C^2$ if the branch profiles
+are $C^2$. Starting from $B_+(r)$, put $s=A_-^{-1}(A_+(r))$. If
+$\Pi(B_+(r))=B_+(r)$, the two halves have the same upper and the same lower
+endpoint; subtracting the endpoints gives $2s=2r$, and the midpoints give
+$\Delta(r)=0$. Conversely, $\Delta(r)=0$ gives $s=r$ and $B_+(r)$ is a fixed
+point. From each point of the given closed orbit we flow to the next passage
+through $B_0$; by the local flow boxes of Lemma~\ref{lem:hl-potential} and
+transversality at $B_0$, orbits from a small neighbourhood of that point also
+pass through the section. Covering the closed orbit by finitely many such
+neighbourhoods shows that every nearby closed orbit passes through the section.
+Conversely, fixed points tending to $B_0$ give halves that converge to the given
+orbit by continuous dependence. Hence the periodic orbit is isolated if and only
+if $B_0$ is an isolated fixed point, and since $B_+$ is locally invertible, if and
+only if $r_0$ is an isolated zero of $\Delta$. The chain rule applied to the two
+half returns gives the product of $(v_+-1)/(v_++1)$ and $(v_-+1)/(v_--1)$, which
+is \eqref{eq:hl-return}.
+\end{proof}
+
+\subsection{Comparison with constant curvature}\label{subsec:hl-fixed}
+
+\begin{lemma}\label{lem:hl-angle}
+Let $\phi$ be as in Lemma~\ref{lem:hl-top} with $j=1$. Along a fixed top,
+parametrize the arcs from the inside out by the half-width $s$, and put
+$\theta=\artanh(M/s)$ and $\mathcal L=\artanh v$. In this lemma a prime denotes
+$d/ds$ along the top. Then
+\begin{equation}\label{eq:hl-angle}
+\begin{gathered}
+h'=-s\sech^2\theta,\qquad
+\theta'=k(h)-\frac{\sinh(2\theta)}s,\\
+\mathcal L(s)=\int_0^s\frac{\sinh(2\theta(\sigma))}\sigma\,d\sigma,\qquad
+\theta(s)=\frac{k(t)s}3+o(s).
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At the top put $\eta=y-\phi(t)$. From $u_{yy}=-1$ at the top we get
+$u_y=-\eta+o(\eta)$; inserting this into $u_{yy}=k(u)u_y-1$ and integrating twice
+gives $u=t-\eta^2/2-k(t)\eta^3/6+o(\eta^3)$. With $\rho=\sqrt{2(t-h)}$, the two
+endpoints are $\eta_\pm=\pm\rho-k(t)\rho^2/6+o(\rho^2)$. Subtracting $\phi(h)$ gives
+$M=k(t)\rho^2/3+o(\rho^2)$ and $s=\rho+o(\rho^2)$. For smooth profiles depending
+smoothly on parameters, write $2(t-u)=\eta^2\mathcal B(t,\eta)$ with
+$\mathcal B(t,0)=1$; by Taylor's formula with integral remainder and inversion of
+$\eta\sqrt{\mathcal B}$, these expansions have smooth remainders and can be
+differentiated in the parameters.
+
+The first two formulas follow from \eqref{eq:hl-top} with $M=s\tanh\theta$. To
+avoid $M_{rr}$, write $\mathcal L=\frac12\log\bigl(B_t/(-A_t)\bigr)$. The
+equation for $\xi$ gives $D\log|A_t|=(s-M)^{-2}$ and $D\log B_t=(s+M)^{-2}$, so
+$D\mathcal L=-2sM/q^2$. Dividing by $Ds=-s/q$ gives
+$\mathcal L'=2M/q=\sinh(2\theta)/s$. The values of $\xi$ at the two endpoints tend
+to $1$ at the top and $M=o(s)$, so $\mathcal L(0^+)=0$. The integrand is bounded
+near $0$, and at a transversal axis endpoint both angles are finite, so the
+integral formula holds there as well.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-model}
+Let $K,z\in\R$. Consider the profile $zu+Ku^2/2$ on the whole real line with top
+level $0$. Along this top let $h_K(s,z)$ be the base level at half-width $s$, let
+$j_K=z+Kh_K$ be the slope there, and let $\Theta_K$ be the angle. For every $s>0$
+the map $z\mapsto\Theta_K(s,z)$ is a smooth bijection onto $\R$. Let
+$Z_K(s,\theta)$ be its inverse and $J_K(s,\theta)=j_K(s,Z_K(s,\theta))$. Then
+$(J_K)_\theta>0$.
+\end{lemma}
+
+\begin{proof}
+All half-widths are attained, and by Lemma~\ref{lem:hl-top} on the whole line
+and the inverse function theorem the data are smooth, also in $K$. By
+\eqref{eq:hl-angle}, $(j_K)_s=-Ks\sech^2\Theta_K$, so $|j_K-z|\le|K|s^2/2$. If
+$K\ne0$, the model is the profile $Ku^2/2$ with top $t=z/K$, after a shift of
+the potential coordinate and the subtraction of a constant (with the
+corresponding shift of $y$). For the latter profile the base level $\bar h$ at
+fixed half-width satisfies $\bar h_t=-r_t/(Dr)>0$. So $j_K=K\bar h$ has
+$(j_K)_z>0$. For $K=0$ this derivative is $1$. Put $p=(\Theta_K)_z$. By
+\eqref{eq:hl-angle},
+\[
+p_s+\frac{2\cosh(2\Theta_K)}s\,p=(j_K)_z,\qquad p=\frac s3+O(s^2).
+\]
+A positive integrating factor gives $p>0$. Fix a final width $r$. For large
+positive $z$, $j_K$ is positive on $(0,r]$, so the initially positive angle cannot
+reach zero. Given $T>0$, on $[r/2,r]$ while $0\le\Theta_K\le T$ the derivative of
+$\Theta_K$ is at least $z-|K|r^2/2-2\sinh(2T)/r$; making this larger than $2T/r$
+forces the final angle above $T$. The reflection $(\phi,y)\mapsto(-\phi,-y)$
+maps $(K,z,\Theta)$ to $(-K,-z,-\Theta)$ and gives unboundedness in the negative
+direction. The inverse function theorem and $(J_K)_\theta=(j_K)_z/p$ finish the
+proof.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-compare}
+Let $\phi$ be as in Lemma~\ref{lem:hl-top} with $j=1$, and fix a top. If
+$k(u)-Ku$ is nondecreasing, then the label $z(s)=Z_K(s,\theta(s))$ of the actual
+angle is nonincreasing in $s$. If $k(u)-Ku$ is strictly increasing, then for every
+final width $r$ and every $0<s<r$ we have $\theta(s)>\Theta_K(s,z(r))$. The final
+point may be a transversal axis endpoint. For the opposite monotonicity the
+inequalities are reversed.
+\end{lemma}
+
+\begin{proof}
+Write $\eta(s)=k(h(s))-Kh(s)$, $E=k(h)-J_K(s,\theta)$ and
+$a_0=(J_K)_\theta>0$. Differentiating $\Theta_K(s,z(s))=\theta(s)$ gives
+$z'=E/(\Theta_K)_z$. Differentiating $j_K(s,z(s))$ along the actual angle gives
+$Kh'+a_0E$, because the same angle gives the same $h'$. Hence
+\begin{equation}\label{eq:hl-E}
+dE+a_0E\,ds=d\eta,\qquad
+E(s)=\int_{(0,s]}\exp\Bigl(-\int_\sigma^sa_0\,d\varsigma\Bigr)d\eta(\sigma).
+\end{equation}
+We first take only $h(s)>0$ in \eqref{eq:hl-E}. For the initial value: for every
+$\delta>0$, \eqref{eq:hl-angle} places the actual angle near the top between the
+angles with labels $k(t)\pm\delta$, so $z(0^+)=k(t)$ and $E(0^+)=0$. On
+$[\epsilon,s]$, $E$ is continuous and of bounded variation. With the $C^1$ positive
+factor $\mathcal B=\exp(\int_\epsilon^{\cdot}a_0)$, integration by parts gives
+$d(\mathcal BE)=\mathcal B\,dE+E\mathcal B'\,ds=\mathcal B\,d\eta$. Since
+$d\eta$ is the signed measure of a continuous monotone function, finite on
+$[0,s]$, the kernel lies in $(0,1]$ and the initial term is at most $|E(\epsilon)|$,
+we may let $\epsilon\downarrow0$. In the strictly increasing case $h$ decreases,
+so $d\eta$ has negative mass on every interior subinterval; hence $E<0$ and
+$z'<0$. The ordering of the labels gives the comparison of angles. If the final
+point is on the axis, transversality makes $z(r)=Z_K(r,\theta(r))$ finite, and for
+$s<\sigma<r$ we have $z(s)>z(\sigma)\ge z(r)$. In this way only the angle and the
+label are passed to the axis limit, which allows $k$ to be unbounded at $0$. The
+weak and the reversed cases are the same. If $k\in C^1$, the same equation holds
+for every $K$ without any monotonicity assumption, with
+$d\eta=-s\sech^2\theta\,(k'(h)-K)\,ds$ in \eqref{eq:hl-E}; this density is
+integrable below the top at every positive base level.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:K}]
+In the potential coordinate the increasing hypothesis says that $k_+-Ku$ is
+strictly increasing and $k_--Ku$ is strictly decreasing. (The branch $x_-$
+reverses orientation.) Let $r\in J$ be a matching half-width. The two final
+angles are equal, so the two final labels are equal, say $z_*$.
+Lemma~\ref{lem:hl-compare} gives $\theta_+(s)>\Theta_K(s,z_*)>\theta_-(s)$ for
+$0<s<r$, and \eqref{eq:hl-angle} gives $v_+>v_-$. So $\Delta'>0$ at every zero of
+$\Delta$, and \eqref{eq:hl-return} lies strictly between $0$ and $1$. On the
+interval $J$, a differentiable function whose derivative is positive at every
+zero has at most one zero: between two zeros it would be positive just after the
+first and negative just before the second, so it would have a zero in between
+reached from positive values, where its left derivative is nonpositive. Hence there is at most
+one periodic orbit, and it is hyperbolic and attracting, since the return map is a
+contraction near its fixed point. In the decreasing case $\Delta'<0$ and $\Pi'>1$
+at every zero, and the same argument with the inverse return map gives a
+hyperbolic repelling orbit.
+\end{proof}
+
+\subsection{Quadratic models fitted to the midpoint and its derivative}
+
+For $\lambda,\kappa\in\R$ and $r>0$ let $H(\lambda,\kappa,r)$ be the midpoint of
+the arc of the profile $\lambda u+\kappa u^2/2$ (defined on the whole line) with
+base level $0$ and half-width $r$. Put
+\[
+P=H_\lambda,\quad Q=H_\kappa,\quad R=P_r,\quad S=Q_r,\quad \mathcal J=PS-QR .
+\]
+
+\begin{lemma}\label{lem:hl-fit}
+The map $(\lambda,\kappa,r)\mapsto(H,H_r,r)$ is a smooth diffeomorphism onto
+$\{r>0,\ |H|<r,\ |H_r|<1\}$, and $P,Q,R,S,\mathcal J>0$. For given $r,M,\kappa$
+let $\widehat v(r,M,\kappa)$ be the value of $H_r$ for the model with $H=M$.
+Then
+\begin{equation}\label{eq:hl-vhat}
+\widehat v_M=\frac RP,\qquad \widehat v_\kappa=\frac{\mathcal J}P>0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First fix $r$ and vary the profile as $\phi+\epsilon\psi$ with $\psi(0)=0$. Write
+the endpoints as $a_0=M-r<0<b_0=M+r$. The initial value, the top level and the
+endpoints are smooth by Lemma~\ref{lem:hl-top} and $r_t>0$. The first variation
+$\eta$ of $u$ as a function of $y$ satisfies $\eta_y=k(u)\eta+\psi(u)$, and at the
+endpoints $\eta(a_0)=a_0\,\delta M$, $\eta(b_0)=b_0\,\delta M$ (differentiate
+$u(a_0)=u(b_0)=0$). Hence
+\begin{equation}\label{eq:hl-deltaM}
+\delta M=\frac{\int_{a_0}^{b_0}\mathcal B(y)\psi(u(y))\,dy}{b_0\mathcal B(b_0)-a_0\mathcal B(a_0)},\qquad
+\mathcal B(y)=\exp\Bigl(-\int_{a_0}^yk(u(\varsigma))\,d\varsigma\Bigr).
+\end{equation}
+For $\psi=u$ and $\psi=u^2/2$ both integrals are positive, so $P,Q>0$. Given $M$,
+Lemma~\ref{lem:hl-model} determines a unique top label for the final angle
+$\artanh(M/r)$; shifting the base level to $0$ gives a model with $H=M$ and base
+slope $\lambda=j_\kappa(r,z)$. Since $P>0$ this model is unique and depends
+smoothly on the data. Then
+\[
+\artanh\widehat v=\mathcal L_\kappa(r,z),\qquad
+\mathcal L_\kappa(r,z)=\int_0^r\sinh\bigl(2\Theta_\kappa(s,z)\bigr)\frac{ds}s .
+\]
+We have $(\mathcal L_\kappa)_z>0$, because $(\Theta_\kappa)_z>0$ and it equals
+$s/3+O(s^2)$ near $0$, which allows differentiation under the integral sign
+locally uniformly. With $r,\kappa$ fixed, $\lambda=j_\kappa(r,z)$ gives
+$R=\partial_\lambda H_r=(1-H_r^2)(\mathcal L_\kappa)_z/(j_\kappa)_z>0$.
+
+Next fix $r,M$ and put $\theta_*=\artanh(M/r)$. For curvature $\kappa+\delta$ the
+model with final angle $\theta_*$ has top label $\zeta(\delta)=Z_{\kappa+\delta}(r,\theta_*)$
+and angle $\theta_\delta(s)=\Theta_{\kappa+\delta}(s,\zeta(\delta))$ along its
+top. Label all points with the reference curvature $\kappa$:
+$z_\delta(s)=Z_\kappa(s,\theta_\delta(s))$. Then
+$z_\delta(r)=Z_\kappa(r,\theta_*)=:z_*$ does not depend on $\delta$, and
+$\theta_0(s)=\Theta_\kappa(s,z_*)$. For $\delta>0$, Lemma~\ref{lem:hl-compare}
+gives $\theta_\delta>\theta_0$ on $0<s<r$, and the forcing density in
+\eqref{eq:hl-E} is $-\delta s\sech^2\theta_\delta$.
+
+Take $0<a_1<b_1<c_1<r$. The model equation and its initial values at the top are
+smooth in the coefficients. Lemma~\ref{lem:hl-top} on the whole line gives two
+transversal endpoints for every $s>0$, and $\partial_hs=-s/q\ne0$ along a fixed
+top. Solving successively for the endpoints and the base level shows that
+$\Theta_K(s,z)$ is smooth in $(K,s,z)$, and $(\Theta_K)_z>0$ from
+Lemma~\ref{lem:hl-model} then shows that $Z_K$ is smooth in $(K,s,\theta)$. Hence
+on the compact rectangle $[a_1,r]\times[0,\delta_0]$ (with $\delta_0>0$ fixed),
+$\theta_\delta(s)$ and $z_\delta(s)$ are jointly continuous. The continuous
+function $(J_\kappa)_\theta(s,\theta_\delta(s))$ has a finite upper bound $A_1$,
+and the positive function $s\sech^2\theta_\delta(s)$ has a positive lower bound
+$q_1$. Let $K_z$ be a closed interval containing all $z_\delta(s)$ and $z_*$;
+on $[a_1,r]\times K_z$ we also have $0<m_1\le(\Theta_\kappa)_z\le M_1$. None of
+these bounds depends on $\delta$.
+
+Keeping in \eqref{eq:hl-E} only the negative forcing on $[a_1,b_1]$ gives
+$E_\delta(s)\le-c_2\delta$ on $[b_1,r]$, with $c_2=(b_1-a_1)q_1e^{-A_1r}>0$.
+Integrating $z_\delta'=E_\delta/(\Theta_\kappa)_z$ backward from the common final
+point gives $z_\delta(s)-z_*\ge c_2(r-c_1)\delta/M_1$ on $[b_1,c_1]$. The mean
+value theorem between these labels gives
+$\theta_\delta(s)-\theta_0(s)\ge m_1c_2(r-c_1)\delta/M_1$. By
+\eqref{eq:hl-angle}, and since the derivative of $\sinh(2x)$ is at least $2$, the
+increase of the final $\mathcal L$ is at least this bound times $2\log(c_1/b_1)$.
+Divide by $\delta$ and let $\delta\to0$. Since the solution of $H=M$ is smooth and
+$\widehat v=\tanh\mathcal L$ has positive derivative at finite $\mathcal L$, we get
+$\partial_\kappa\widehat v>0$. Implicit differentiation of $H=M$ gives
+\eqref{eq:hl-vhat}, and also $\mathcal J>0$ and $S=(\mathcal J+QR)/P>0$.
+
+Finally we prove surjectivity. Suppose that for some $\kappa_i\uparrow+\infty$ the
+final values of $\mathcal L$ stay bounded above, for the same $M,r$, and let
+$\theta_i$ be the corresponding angles. The functions
+$f_i(s)=\sinh(2\theta_i(s))/s$ increase pointwise in $i$ and $\int_0^r(f_i-f_1)$ is
+bounded, so by monotone convergence $\theta_i$ has a finite limit almost
+everywhere. Choose $0<a'<b'<c'<d'<r$ in this set of full measure. On $[a',b']$
+and on $[c',d']$ the integrals of $j_i=\theta_i'+f_i$ are bounded above and below
+(the angles at the end points are bounded and the total integral of $f_i-f_1$ is
+bounded). Discarding finitely many terms we may assume $\kappa_i>0$; then
+$j_i'=-\kappa_is\sech^2\theta_i<0$, so $j_i(b')$ is at most the mean of $j_i$ over
+$[a',b']$ and $j_i(c')$ is at least the mean over $[c',d']$. On the other hand
+\[
+j_i(b')-j_i(c')=\kappa_i\int_{b'}^{c'}s\sech^2\theta_i\,ds\longrightarrow+\infty,
+\]
+because by dominated convergence the integral tends to a positive limit. This is
+a contradiction. The reflection, which changes the signs of $M$ and $\kappa$,
+gives $\mathcal L\to-\infty$ at the other end. So $\widehat v$ takes all values
+in $(-1,1)$. The local smooth inverses given by $\mathcal J>0$ fit together into
+a global smooth inverse of the bijection.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-det}
+In the setting of Lemma~\ref{lem:hl-fit}, $r$-derivatives are taken at fixed
+$(\lambda,\kappa)$. Put
+\begin{gather*}
+q=r^2-H^2,\qquad \alpha=\frac rq,\qquad D_0=\kappa\partial_\lambda-\alpha\partial_r,\\
+\gamma=\frac{r^2+H^2+2rHH_r}{q^2},\qquad W=RS_r-SR_r,\qquad C=\frac R{\mathcal J}.
+\end{gather*}
+Then $C_r=-PW/\mathcal J^2$. Near $r=0$, $W=16r^3/45+O(r^4)$, uniformly for
+parameters in compact sets. At a point where $W=0$, with $\sigma_0=R_r/R$,
+\begin{equation}\label{eq:hl-D0W}
+D_0W=-\mathcal J\,(\gamma_{rr}-\sigma_0\gamma_r).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Shifting the base level $h$ to $0$ changes the base slope to $\lambda+\kappa h$
+and does not change the relative midpoint. So $D_0$ is the derivative of the model
+with respect to the base level along a fixed top. By \eqref{eq:hl-top},
+\begin{equation}\label{eq:hl-D0H}
+D_0H=\frac Hq-\lambda,\qquad \kappa P+\lambda=\frac{rH_r+H}q .
+\end{equation}
+Differentiating gives $D_0P=\gamma P-1$ and $D_0Q=\gamma Q-P$ (the
+$\partial_\lambda$-term of $\partial_\kappa D_0$ contributes $-P$). Using
+$D_0T_r=(D_0T)_r+\alpha_rT_r$ we obtain
+\[
+\begin{aligned}
+D_0R&=(\gamma+\alpha_r)R+\gamma_rP,\\
+D_0S&=(\gamma+\alpha_r)S+\gamma_rQ-R,\\
+D_0R_r&=(\gamma+2\alpha_r)R_r+(2\gamma_r+\alpha_{rr})R+\gamma_{rr}P,\\
+D_0S_r&=(\gamma+2\alpha_r)S_r+(2\gamma_r+\alpha_{rr})S+\gamma_{rr}Q-R_r .
+\end{aligned}
+\]
+The product rule gives $D_0W=(2\gamma+3\alpha_r)W+\gamma_r\mathcal J_r-\gamma_{rr}\mathcal J$.
+From $\mathcal J_r=PS_r-QR_r$ we get the formula for $C_r$. If $W=0$, then
+$S_r=\sigma_0S$ and $\mathcal J_r=\sigma_0\mathcal J$, which gives
+\eqref{eq:hl-D0W}.
+
+The scaling $u=r^2\tilde u$, $y=r\tilde y$ gives
+$H(\lambda,\kappa,r)=rH(\lambda r,\kappa r^3,1)$. At unit half-width and zero
+parameters the arc is $\tilde u=(1-\tilde y^2)/2$, and \eqref{eq:hl-deltaM} gives
+$P(0,0,1)=1/3$ and $Q(0,0,1)=1/15$. Hence $P=r^2(1/3+O(r))$ and
+$Q=r^4(1/15+O(r))$, where the brackets are smooth functions of the parameters and
+$r$. Differentiating twice gives $R=2r/3+O(r^2)$, $R_r=2/3+O(r)$,
+$S=4r^3/15+O(r^4)$ and $S_r=4r^2/5+O(r^3)$. Substituting gives the leading term of
+$W$.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-endpoint}
+Let $\kappa>0$, and write $\lambda=d$ and $\kappa=2b_0$. Let the endpoints of the
+model arc be $-m$ and $n$, that is, $m=r-H$ and $n=r+H$. Keep the model
+coefficients fixed and use $m$ as coordinate ($m_r=1-H_r>0$). Put
+\[
+\ell=n_m=\frac{1+H_r}{1-H_r},\qquad w=\frac{\ell_m}\ell,\qquad
+\mathscr S=w_m-\frac{w^2}2,
+\]
+and
+\[
+\begin{aligned}
+X&=\frac{\ell/m-1/n}{1+\ell},& Z&=\frac{\ell m-n}{1+\ell},&
+\gamma&=\frac{\ell/m^2+1/n^2}{1+\ell},\\
+D_*&=(m-n)\mathscr S+\Bigl[1-\frac{2n}m+\ell\Bigl(\frac{2m}n-1\Bigr)\Bigr]w+\frac{(m+n)w^2}2,\\
+w_*&=\frac{2(\ell m^4-2\ell m^3n+2mn^3-n^4)}{m^2n^2(m+n)}.
+\end{aligned}
+\]
+Then $X=d+\kappa P$, $Z=dP+3\kappa Q$, and
+\begin{equation}\label{eq:hl-det}
+X_mZ_{mm}-Z_mX_{mm}=\frac{\ell^2(m+n)^2D_*}{m^2n^2(1+\ell)^3}=\frac{3\kappa^2}{m_r^3}\,W .
+\end{equation}
+If $W=0$ and $m\ne n$, then
+\begin{equation}\label{eq:hl-gamma}
+\gamma_{rr}-\sigma_0\gamma_r
+=m_r^2\,\frac{\ell(m+n)^2}{(1+\ell)m^2n^2}\cdot\frac{w_*-w}{m-n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The formula for $X$ is \eqref{eq:hl-D0H}, and the scaling identity gives
+$rH_r-H=dP+3\kappa Q=Z$. Substituting $r=(m+n)/2$, $H=(n-m)/2$,
+$H_r=(\ell-1)/(\ell+1)$ into $\gamma$ of Lemma~\ref{lem:hl-det} gives the endpoint
+form of $\gamma$. On rational functions of $m,n,\ell,w$ let
+\[
+\mathcal D=\partial_m+\ell\,\partial_n+\ell w\,\partial_\ell+\Bigl(\mathscr S+\frac{w^2}2\Bigr)\partial_w .
+\]
+Then $Z_m=\ell w(m+n)/(1+\ell)^2$ and
+$X_m=\ell(n^{-2}-m^{-2})/(1+\ell)+Z_m/(mn)$. Applying $\mathcal D$ to these two
+expressions and bringing to a common denominator gives the first equality in
+\eqref{eq:hl-det}. For the second, express $X,Z$ through $P,Q$; the change of
+coordinate $r\mapsto m$ contributes the factor $1/m_r^3$. In particular
+$X_m=\kappa R/m_r>0$.
+
+For \eqref{eq:hl-gamma}, the chain rule and the elimination of $m_{rr}$ by means
+of $\sigma=X_{mm}/X_m$ show that the left side equals
+$m_r^2(\gamma_{mm}-\sigma\gamma_m)$. Explicitly, let
+\[
+s_0=-\frac{\bigl[1-2n/m+\ell(2m/n-1)\bigr]w+(m+n)w^2/2}{m-n},
+\]
+which is the value of $\mathscr S$ given by $D_*=0$. Applying $\mathcal D$ and
+$\mathcal D^2$ to $X$ and $\gamma$ one obtains the rational identity
+\[
+\Bigl[(\mathcal DX)\,\mathcal D^2\gamma-(\mathcal D^2X)\,\mathcal D\gamma\Bigr]_{\mathscr S=s_0}
+=(\mathcal DX)\,\frac{\ell(m+n)^2(w_*-w)}{(1+\ell)m^2n^2(m-n)} .
+\]
+The denominators involve only $m$, $n$, $\ell+1$, $m-n$ and the positive factor
+$X_m$, and $w=0$ is allowed. (This identity is one of the checks in
+Appendix~\ref{app:checks}.)
+\end{proof}
+
+\begin{lemma}\label{lem:hl-schwarz}
+In the setting of Lemma~\ref{lem:hl-endpoint}, with $b_0=\kappa/2>0$,
+\begin{equation}\label{eq:hl-schw}
+\mathscr S=2b_0(m+n\ell^2)+\frac{d^2}2(\ell^2-1)-d\Bigl(\frac1m+\frac{\ell^2}n\Bigr)
++\frac32\Bigl(\frac{\ell^2}{n^2}-\frac1{m^2}\Bigr).
+\end{equation}
+If $d<0$ and $d^2\ge4b_0m$, then with $\nu=\sqrt{d^2/4-b_0m}$,
+\begin{equation}\label{eq:hl-wbound}
+w\le\frac1m-\frac\ell n+d\ell-2\nu .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the arc put $V=\exp\bigl[-\int_{-m}^y(b_0u+d/2)\bigr]>0$ and $U=uV$. From
+$u_y=du+b_0u^2-y$,
+\[
+U'=\frac d2U-yV,\qquad V'=-b_0U-\frac d2V .
+\]
+Near the two nonzero endpoints, eliminating $V$ gives
+$U''=U'/y+(b_0y+d^2/4-d/(2y))U$. Take a fundamental pair of solutions of the
+regular first order system, the first one being the arc above. Their Wronskian
+$\Omega$ is a nonzero constant (the system has zero trace). At the two ends, where
+$U_1=0$, we have $U_2=-\Omega/V_1\ne0$, and nearby $p=U_1/U_2$ satisfies
+$p'=y\Omega/U_2^2\ne0$. The arc with a nearby left endpoint $-\tilde m$ is a linear
+combination of the fundamental solutions; taking $U_1-p(-\tilde m)U_2$ as its first
+component, it vanishes at the right transversal endpoint as well, and the
+corresponding combination of the $V$'s does not vanish near the original compact
+arc. Hence $p(n(\tilde m))=p(-\tilde m)$, and the ratio $p$ only needs to be
+defined near the endpoints.
+
+Write $\{p,y\}=(p''/p')'-(p''/p')^2/2$ for the Schwarzian derivative. The
+substitution $U=\sqrt{|y|}\,\widetilde U$ gives $\widetilde U''=B_0\widetilde U$ with
+$B_0=b_0y+d^2/4-d/(2y)+3/(4y^2)$. For a ratio of two solutions,
+$p''/p'=-2\widetilde U_2'/\widetilde U_2$, so $\{p,y\}=-2B_0$. The chain rule
+$\{p\circ h,m\}=\{p,h(m)\}h'^2+\{h,m\}$ applied to the identity between the two
+endpoints gives $\mathscr S=\{n,m\}=\{p,-m\}-\ell^2\{p,n\}$, which is
+\eqref{eq:hl-schw}. Only the regular first order system is ever continued across
+$y=0$.
+
+From $u(-m;m)=0$ we get $u_m(-m;m)=m$. The variational equation
+$u_{my}=(d+2b_0u)u_m$ gives $u_m(y)=mV(-m)^2/V(y)^2$, and $\ell=u_m(n)/n$. Hence
+\[
+\log\ell=\log\frac mn+\int_{-m}^n(d+2b_0u)\,dy,\qquad
+w=\frac1m-\frac\ell n+d(1+\ell)+2b_0mV(-m)^2\int_{-m}^nV^{-2}.
+\]
+Also $V''=(b_0y+d^2/4)V$. Put $s=y+m$ and $v(s)=V(y)/V(-m)$. Under the hypotheses
+of \eqref{eq:hl-wbound}, $v''=(\nu^2+b_0s)v$, $v(0)=1$, $v'(0)=-d/2$. Let
+$K_\nu(s)=\sinh(\nu s)/\nu$ ($K_\nu(s)=s$ if $\nu=0$) and
+$v_0=\cosh(\nu s)-dK_\nu(s)/2>0$. Variation of constants gives
+$v-v_0=b_0\int_0^sK_\nu(s-\varsigma)\varsigma v(\varsigma)\,d\varsigma\ge0$. So the
+normalized integral of $v^{-2}$ is at most $\int_0^\infty v_0^{-2}=1/(\nu-d/2)$;
+for $\nu>0$ this is computed with the substitution $\tanh(\nu s)$, and for $\nu=0$
+directly. Using $2b_0m/(\nu-d/2)=-d-2\nu$ gives \eqref{eq:hl-wbound}.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-sign}
+If $\kappa>0$ and $W=0$, then $\gamma_{rr}-\sigma_0\gamma_r>0$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:hl-det}, $D_*=0$. Along the given top the model slope $j$ is strictly
+decreasing, with final value $d$. The angle equation can be written
+$\theta'+c\theta=j$ with $c=\sinh(2\theta)/(s\theta)>0$ ($c=2/s$ at $\theta=0$);
+integrating from $\epsilon>0$, the initial term is at most
+$|\theta(\epsilon)|\to0$. The following three cases cover all endpoints.
+
+\emph{Case 1: $m\le n$.} The final angle is nonnegative, so the slope at the top
+is positive: otherwise $j$ would be negative in the interior and the positive
+kernel would make the final angle negative. The angle starts on the positive side;
+if it reached zero early, $j\le0$ at that moment and $j<0$ afterwards, so it could
+not return to a nonnegative final value. Hence $\theta>0$ in the interior, and
+\eqref{eq:hl-angle} gives a final $\mathcal L>0$ and $\ell=e^{2\mathcal L}>1$.
+Along the arcs with fixed parameters and base level $0$, the top level $t$
+increases strictly with $r$, and the top slope is $z=d+\kappa t$. Therefore
+$\mathcal L_r=\sinh(2\theta)/r+\kappa t_r(\mathcal L_\kappa)_z>0$ and
+$w=2\mathcal L_r/m_r>0$. If $m=n$, then $D_*=(\ell-1)w+mw^2>0$, a contradiction.
+If $m<n$, write $\zeta=m/n<1$; the numerator of $w_*$ has the sign of
+$\ell\zeta^3(\zeta-2)+2\zeta-1$, which is at most $(\zeta-1)^3(\zeta+1)<0$. So
+$w_*<0<w$ and $m-n<0$, and \eqref{eq:hl-gamma} gives a positive sign.
+
+\emph{Case 2: $m>n$ and $\ell\ge1$.} The final angle is negative, which forces
+$d<0$: otherwise the decreasing $j$ would be positive before the end and the
+positive kernel would make the final angle positive. In \eqref{eq:hl-schw} every
+group is nonnegative and the first is positive, so $\mathscr S>0$. We show that
+$w\ge0$ in this region. Fix $d,\kappa$. The image of $m(r)$ is an interval with
+left end $0$, and initially $\mathcal L=2dr/3+O(r^2)$ (the smooth expansion of
+Lemma~\ref{lem:hl-angle}, the top slope tending to $d$), so $\ell<1$. On any open
+component of $\{m>n,\ \ell>1\}$ we have $(m-n)_m=1-\ell<0$, so its left end
+satisfies $m-n>0$ and $\ell=1$, and $w\ge0$ there. In the interior
+$w_m=\mathscr S+w^2/2>0$, so $w>0$. If $w<0$ at a point with $m>n$ and $\ell=1$,
+then just to the left $\ell>1$ and $w<0$, a contradiction; if $w=0$ there, then
+$\ell_{mm}=w_m=\mathscr S>0$ at that point, which gives the same contradiction.
+So $w\ge0$. With $\zeta=m/n>1$, the coefficient of $w$ in $D_*$ is
+$1-2/\zeta+\ell(2\zeta-1)\ge2\zeta-2/\zeta>0$, so $D_*>0$, and this case does not
+occur.
+
+\emph{Case 3: $m>n$ and $0<\ell<1$.} As before $d<0$. Fix the current value of
+$n$ as a scaling constant $N_0$ and put $y=N_0\tilde y$, $u=N_0^2\tilde u$. The new
+parameters are $N_0d$ and $N_0^3b_0$, and $w,w_*,\mathscr S,D_*$ are multiplied by
+$N_0,N_0,N_0^2,N_0$. So we may assume $n=1$ and $m=z>1$ at this point. Then
+\[
+w_*=\frac{2[\ell z^3(z-2)+2z-1]}{z^2(z+1)}>0 .
+\]
+This is clear for $z\ge2$; for $1<z<2$, replacing $\ell$ by $1$ lowers the bracket
+to $(z-1)^3(z+1)>0$. We show that $w\ge w_*$ implies $D_*>0$. Keep $\mathscr S$
+fixed and regard $D_*$ as a quadratic in $w$ opening upward. Its derivative at
+$w_*$, multiplied by $z^2$, is $2\ell z^4-2\ell z^3-\ell z^2+z^2+2z-2$. This is
+affine in $\ell$, and its values at $\ell=0$ and $\ell=1$ are, with $\xi=z-1>0$,
+$\xi^2+4\xi+1$ and $2\xi(\xi+2)(\xi^2+\xi+1)$. So $D_*$ is strictly increasing on
+$w\ge w_*$. Put
+\[
+T=2\ell z^3-\ell z^2-z+2,\qquad A=2\ell z^3-3\ell z^2+3z-2,\qquad
+\mathscr S_0=\frac32\Bigl(\ell^2-\frac1{z^2}\Bigr).
+\]
+$A$ is affine in $\ell$ with positive values $3\xi+1$ and $\xi(2\xi^2+3\xi+3)$ at
+$\ell=0,1$. Substituting $w_*$ gives
+\begin{equation}\label{eq:hl-Dstar}
+D_*(w_*,\mathscr S_0)=\frac{(z-1)AT}{2z^4},\qquad
+\delta_0=\frac1z-\ell-w_*=-\frac{(z-1)T}{(z+1)z^2}.
+\end{equation}
+If $T\ge0$: were $d^2\ge4b_0z$, \eqref{eq:hl-wbound} would give
+$\delta_0\ge1/z-\ell-w\ge-d\ell+2\nu>0$ (using $w\ge w_*$), contradicting
+\eqref{eq:hl-Dstar}. So $d^2<4b_0z$, and by \eqref{eq:hl-schw}
+\[
+\mathscr S-\mathscr S_0=\Bigl(2b_0z-\frac{d^2}2\Bigr)+\ell^2\Bigl(2b_0+\frac{d^2}2-d\Bigr)-\frac dz>0 .
+\]
+Since $z-1>0$, the coefficient $z-1$ of $\mathscr S$ in $D_*$ is positive, and
+\eqref{eq:hl-Dstar} together with the monotonicity in $w$ gives $D_*(w,\mathscr S)>0$.
+
+If $T<0$, then $z-2>\ell z^2(2z-1)>0$, hence $z>2$ and $z-2>3\ell$. From
+$X=d+\kappa P>d$ we get $-dz>(z-\ell)/(1+\ell)>2$. Write \eqref{eq:hl-schw} as
+\[
+\mathscr S=\Bigl(2b_0z-\frac{d^2}2\Bigr)+\ell^2\Bigl(2b_0+\frac{d^2}2-d+\frac32\Bigr)-\frac dz-\frac3{2z^2}.
+\]
+If the first term is nonnegative, the right side is positive. If it is negative,
+\eqref{eq:hl-wbound} gives $2\nu<\delta_0<1/z$, so the first term
+$-2\nu^2>-1/(2z^2)$, and again $\mathscr S>0$. Since $z>2$ the coefficient of $w$
+in $D_*$ is positive, and $w\ge w_*>0$ again gives $D_*>0$.
+
+This proves the implication. Since $D_*=0$ at our point, $w<w_*$. With $m-n>0$,
+\eqref{eq:hl-gamma} gives the positive sign.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-Cr}
+In the setting of Lemma~\ref{lem:hl-fit}, at fixed parameters,
+\begin{equation}\label{eq:hl-Cr}
+C_r\le0,\qquad\text{and}\qquad C_r<0\ \text{ if }\kappa\ne0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\kappa>0$. Take any model point and walk along its top from $s=0$ outward to
+this point. In base level zero coordinates the slope along the way is
+$j_\kappa(s,z)$, which tends to the finite top slope $z$, so the uniform
+expansion in Lemma~\ref{lem:hl-det} gives $W>0$ at the beginning. Along the top
+$d/ds=-D_0/\alpha$. At a first zero reached from positive values,
+\eqref{eq:hl-D0W} and Lemma~\ref{lem:hl-sign} give
+$dW/ds=\mathcal J(\gamma_{rr}-\sigma_0\gamma_r)/\alpha>0$, which contradicts the
+left derivative at a first zero being nonpositive. Hence $W>0$. The reflection
+$H(-\lambda,-\kappa,r)=-H(\lambda,\kappa,r)$ preserves $P,Q,R,S,W$ and covers
+$\kappa<0$. By continuity $W\ge0$ at $\kappa=0$. Now use $C_r=-PW/\mathcal J^2$.
+\end{proof}
+
+\subsection{Fitted curvature for convex slopes}
+
+Let $\phi$ be a branch as above. At a base level $h>0$ and a half-width $r$ of an
+actual arc, let $(\lambda,\kappa)$ be the parameters of the unique model of
+Lemma~\ref{lem:hl-fit} with $(H,H_r)=(M,M_r)$ at this $r$. We call it the
+\emph{fitted model} and $\lambda,\kappa$ the fitted slope and curvature. Here and
+below, curvature means the second derivative $\kappa$ of the model profile
+$\lambda u+\kappa u^2/2$, not the geometric curvature of an orbit.
+
+\begin{lemma}\label{lem:hl-force}
+Let $\phi\in C^2$ on the open branch and $k=\phi'$. At a positive base level
+$h<t$ of a top $t$, let $(\lambda,K)$ be the fitted parameters for
+$(r,M,M_r)$. Keep this final curvature $K$ fixed and parametrize the actual top
+from inside out by the half-width $\sigma\in(0,r]$. Put
+$Z(\sigma)=Z_K(\sigma,\theta(\sigma))$ and
+$E(\sigma)=k(h(\sigma))-j_K(\sigma,Z(\sigma))$. Then
+\begin{gather*}
+E'+a_0E=f_K,\qquad f_K=-\sigma\sech^2\theta\,\bigl[k'(h(\sigma))-K\bigr],\\
+Z'=\frac E{(\Theta_K)_z},\qquad E(0^+)=0,\qquad E(r)=k(h)-\lambda,
+\end{gather*}
+where $a_0=(J_K)_\theta>0$ and $(\Theta_K)_z>0$. The final fit also gives
+\begin{equation}\label{eq:hl-zero}
+\int_0^r\frac{\sinh(2\theta(\sigma))-\sinh\bigl(2\Theta_K(\sigma,Z(r))\bigr)}\sigma\,d\sigma=0 .
+\end{equation}
+Consequently $f_K$ cannot have one weak sign everywhere and be strict on some
+interval. If $f_K$ is first $\le0$ and then $\ge0$, each on an interval containing a
+subinterval where it is strict, then $E(r)>0$; if it is first $\ge0$ and then
+$\le0$, then $E(r)<0$. These statements only involve the heights $[h,t]$ of the
+actual arc.
+\end{lemma}
+
+\begin{proof}
+The model of Lemma~\ref{lem:hl-model} with the same angle satisfies
+$h_K'=-\sigma\sech^2\theta=h'$ (here the model derivative is taken at a fixed top
+label). Subtracting the two angle equations \eqref{eq:hl-angle} gives
+$(\Theta_K)_zZ'=E$, so along the model slope with varying label,
+$dj_K/d\sigma=Kh'+(J_K)_\theta E$, which is the stated forcing equation. The
+argument at the top in the proof of Lemma~\ref{lem:hl-compare} gives $Z(0^+)=k(t)$
+and $E(0^+)=0$, without monotonicity of $k'$. The model with label $Z(r)$ has the
+same final width and final angle as the actual arc; by the uniqueness in
+Lemmas~\ref{lem:hl-model} and~\ref{lem:hl-fit} it is the fitted model, and its
+final base slope is $\lambda$. It also has $H_r=M_r$. Writing $\artanh M_r$ for both
+arcs by \eqref{eq:hl-angle} and subtracting gives \eqref{eq:hl-zero}.
+
+On $(0,r]$, \eqref{eq:hl-E} writes $E(\sigma)$ as an integral of $f_K$ against a
+positive kernel; when letting $\epsilon\downarrow0$ the initial term is at most
+$|E(\epsilon)|\to0$. If the forcing has one weak sign and a strict part, so does
+$E$. Then $Z$ is monotone and not constant, and by $(\Theta_K)_z>0$ and
+$\theta(\sigma)=\Theta_K(\sigma,Z(\sigma))$ the integrand of \eqref{eq:hl-zero} has
+one weak sign and is strict on an interval, a contradiction. If the forcing is
+first $\le0$ and then $\ge0$, $E$ is $\le0$ on the first part and strictly negative
+after the negative forcing; on the second part, $E$ times a positive integrating
+factor is nondecreasing. If $E(r)\le0$, then $E\le0$ throughout and strictly on
+some interval, which again contradicts \eqref{eq:hl-zero}. Exchanging the signs
+gives the other case.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-baseslope}
+Assume that $\phi\in C^2$ at positive levels and that $k=\phi'$ is convex. For
+every positive base level $h$ and attained half-width $r$, let
+$\lambda(h,r),\kappa(h,r)$ be the fitted parameters and let $t$ be the actual top.
+Then
+\begin{equation}\label{eq:hl-e}
+e(h,r):=\lambda(h,r)-k(h)\le0,\qquad\text{and } e(h,r)<0\text{ if $k'$ is not constant on }[h,t].
+\end{equation}
+For concave $k$ the signs are reversed.
+\end{lemma}
+
+\begin{proof}
+Let $K=\kappa(h,r)$. If $k'$ is constant on $[h,t]$, the actual arc is a shifted
+quadratic model arc. Its $M_r$ is the model value as well, since the first
+variation in Lemma~\ref{lem:hl-top} only uses $k$ on the arc and the endpoints.
+Uniqueness of the fit gives $e=0$. Otherwise $k'(h(\sigma))$ decreases
+continuously from $k'(t)$ to $k'(h)$ and is not constant. Lemma~\ref{lem:hl-force}
+excludes a forcing of one sign, so $k'(h)<K<k'(t)$. The forcing is first $\le0$
+and then $\ge0$, each strictly on some subinterval, and the endpoint comparison of
+that lemma gives $e=-E(r)<0$. For concave $k$ reflect $\phi$; the bounds on the
+curvature and the sign of the error are reversed.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-transport}
+Let $\phi\in C^2$ at positive levels. Then the fitted parameters are $C^1$, and the
+following identities hold at every positive base level along every actual top.
+Put $q=r^2-M^2$, $\alpha=r/q$, $D=\partial_h-\alpha\partial_r$ and
+$e=\lambda-k(h)$. Then
+\begin{equation}\label{eq:hl-fit-transport}
+P\lambda_r+Q\kappa_r=0,\qquad
+\begin{pmatrix}P&Q\\R&S\end{pmatrix}\begin{pmatrix}D\lambda-\kappa\\D\kappa\end{pmatrix}
+=\begin{pmatrix}e\\0\end{pmatrix},\qquad D\kappa=-Ce .
+\end{equation}
+Let $p=\kappa_r$. Along every top,
+\begin{equation}\label{eq:hl-p}
+Dp=\mathcal Tp-C_re,\qquad
+\mathcal T=\alpha_r+C\frac QP-\Bigl(C_\kappa-C_\lambda\frac QP\Bigr)e ,
+\end{equation}
+where $\alpha_r$ is computed from the actual data and the partial derivatives of
+$C=R/\mathcal J$ are taken at fixed values of the other model variables and then
+evaluated at the fitted values.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:hl-top} gives $M\in C^2$, and Lemma~\ref{lem:hl-fit} then gives
+$C^1$ parameters. Differentiating $M=H$ in $r$ at fixed base level and using
+$M_r=v=H_r$ gives the first identity. By \eqref{eq:hl-top} and
+\eqref{eq:hl-angle}, $DM=M/q-k$ and $Dv=-2rM(1-v^2)/q^2$. The model satisfies the
+same two identities, with $D_0$ along the model top and base slope $\lambda$.
+Differentiating the two fitting equations and subtracting the model from the
+actual arc gives $DM-D_0H=e$ and $Dv-D_0H_r=0$, since $r,M,v$ agree at the fitted
+point. This is the linear system in \eqref{eq:hl-fit-transport}, whose solution
+gives $D\kappa=-Ce$.
+
+To justify \eqref{eq:hl-p} under the $C^2$ assumption, fix a positive level $h_1$
+and parametrize nearby tops by $\rho_h=-\alpha(h,\rho)$, $\rho(h_1,\beta)=\beta$.
+Then $\rho_\beta>0$ and $\partial_h\rho_\beta=-\alpha_r\rho_\beta$. Write
+$D\kappa=-Ce$ along this curve as an integral and differentiate in $\beta$ (the
+integrand has a continuous derivative in $\rho$); this gives
+$\partial_h(p\rho_\beta)=-\partial_r(Ce)\rho_\beta$. Divide by $\rho_\beta$ and use
+$\lambda_r=-Qp/P$ to obtain \eqref{eq:hl-p}. The local formulas can be joined
+along any compact piece of a top away from the top point and from the axis; no
+joint second derivatives of $\kappa$ are needed.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-kr}
+Let $\phi\in C^2$ at positive levels. If $k$ is convex, then $\kappa_r\ge0$ on the
+set of attained half-widths at every positive base level. If $k$ is concave, then
+$\kappa_r\le0$.
+\end{lemma}
+
+\begin{proof}
+Let $k$ be convex. By \eqref{eq:hl-Cr} and \eqref{eq:hl-e}, $C_re\ge0$. In the
+direction of decreasing base level, the forcing in \eqref{eq:hl-p} is
+nonnegative; so once $p=\kappa_r\ge0$, it stays nonnegative further out. It
+remains to get the sign at the start. Choose a target positive base level $h$ and
+its top $t$, and take $0<d_0<h<t<d_1<U$. For small $\epsilon>0$ let $\psi_\epsilon$
+be the continuous nondecreasing function which equals $t$ on
+$[t-\epsilon,t+\epsilon]$, equals the identity outside $[t-2\epsilon,t+2\epsilon]$,
+and is linear on the two transition intervals. Define $\phi_\epsilon$ by
+$\phi_\epsilon''=k'\circ\psi_\epsilon$, $\phi_\epsilon(h)=\phi(h)$,
+$\phi_\epsilon'(h)=k(h)$. Then $\phi_\epsilon'$ is convex, $\phi_\epsilon$ is a
+quadratic polynomial on a neighbourhood of the top, and $\phi_\epsilon\to\phi$ in
+$C^2$ on $[d_0,d_1]$, because $k'$ is uniformly continuous there.
+
+Consider the arcs of $\phi_\epsilon$ with the same top $t$. Take first a base level
+so close to $t$ that the arc from this level to $t$, and the arcs at this level with
+nearby half-widths, lie in the quadratic region; this is possible because the top
+level depends continuously on the half-width. On this neighbourhood the fitted
+curvature is constant, equal to $\phi_\epsilon''(t)$, so $p_\epsilon=0$. From
+there we go down to $h$; all arcs used have heights in $[h,t]\subset(d_0,d_1)$.
+Precisely, after the shift $\tilde u=u-d_0$, $\tilde y=y-\phi_\epsilon(d_0)$, the
+profile $\phi_\epsilon(d_0+\tilde u)-\phi_\epsilon(d_0)$ on $[0,d_1-d_0)$
+satisfies the hypotheses of Lemma~\ref{lem:hl-top} and has convex slope; the shift
+preserves half-widths, relative midpoints and base slopes. So
+Lemma~\ref{lem:hl-baseslope} and \eqref{eq:hl-p} apply to these arcs, and
+integrating outward to $h$ gives $p_\epsilon(h,r_\epsilon)\ge0$, where
+$r_\epsilon$ is the half-width at $h$ for the top $t$ of $\phi_\epsilon$.
+
+Now fix the base level $h$ and let the top $\tau$ vary near $t$. Shift the ordinate
+at each top, $\eta=y-\phi(\tau)$, and write $\mathcal U(0;\tau)=\tau$,
+$\mathcal U_\eta=\phi(\mathcal U)-\phi(\tau)-\eta$. At fixed $\eta$ the functions
+$J_1=\mathcal U_\tau$ and $J_2=\mathcal U_{\tau\tau}$ satisfy
+\[
+(J_1)_\eta=k(\mathcal U)J_1-k(\tau),\qquad
+(J_2)_\eta=k(\mathcal U)J_2+k'(\mathcal U)J_1^2-k'(\tau),\qquad J_1(0)=1,\ J_2(0)=0 .
+\]
+For $\phi_\epsilon$, with $\eta=y-\phi_\epsilon(\tau)$, the same equations and
+initial values hold. Extend the original arc a little beyond its two crossings of
+level $h$, and choose a small closed neighbourhood of top levels so that all these
+solutions have heights in a compact subinterval of $(d_0,d_1)$. Continuous
+dependence shows that the approximate solutions exist on the same
+$(\eta,\tau)$-rectangle and $\mathcal U_\epsilon\to\mathcal U$ uniformly. Since
+the profiles converge in $C^2$, the coefficients and inhomogeneous terms of the two
+linear variational equations converge uniformly, and Gronwall's inequality gives
+$J_{1,\epsilon}\to J_1$ and $J_{2,\epsilon}\to J_2$ uniformly. The equation itself,
+the first variational equation and $\mathcal U_{\eta\eta}=k(\mathcal U)\mathcal U_\eta-1$
+give the corresponding uniform convergence of $\mathcal U_\eta$,
+$\mathcal U_{\eta\tau}$ and $\mathcal U_{\eta\eta}$.
+
+Let $\eta_-<\eta_+$ be the two roots of $\mathcal U(\eta_\pm(\tau);\tau)=h$. By
+transversality $|\mathcal U_\eta|$ has a positive lower bound near each root, and
+after shrinking the neighbourhood of tops this bound is uniform for both roots and
+all small $\epsilon$. Choosing points on either side of each root where
+$\mathcal U-h$ has opposite signs, the uniform convergence preserves these signs
+for the approximations; the mean value theorem and the lower bound on the
+derivative give uniform convergence of the roots. With primes denoting
+$\tau$-derivatives, implicit differentiation gives
+\[
+\eta_\pm'=-\frac{J_1}{\mathcal U_\eta},\qquad
+\eta_\pm''=-\frac{J_2+2\,\mathcal U_{\eta\tau}\eta_\pm'+\mathcal U_{\eta\eta}(\eta_\pm')^2}{\mathcal U_\eta},
+\]
+evaluated at the corresponding crossings. So the approximate roots and their first
+and second derivatives converge to those of the original roots. Adding back
+$\phi_\epsilon(\tau)$ we get the same convergence of $A_\epsilon,B_\epsilon$ as
+functions of $\tau$, and hence of $w_\epsilon,m_\epsilon$ from
+Lemma~\ref{lem:hl-top} together with their first two $\tau$-derivatives. At
+$\tau=t$ we have $w_\tau>0$, so $r_\epsilon=w_\epsilon(h,t)\to r=w(h,t)$, and the
+quotient formulas for $M_r$ and $M_{rr}$ in Lemma~\ref{lem:hl-top} applied to both
+sets of data give
+\[
+(M_\epsilon,M_{\epsilon,r},M_{\epsilon,rr})(h,r_\epsilon)\longrightarrow(M,M_r,M_{rr})(h,r).
+\]
+Finally let $\mathcal K(r,M,v)$ be the curvature component of the smooth inverse in
+Lemma~\ref{lem:hl-fit}. At fixed base level,
+$p=\mathcal K_r+\mathcal K_MM_r+\mathcal K_vM_{rr}$, and the same holds for the
+approximations. By the convergence above and the continuity of the first
+derivatives of $\mathcal K$, $p(h,r)=\lim_{\epsilon\downarrow0}p_\epsilon(h,r_\epsilon)\ge0$.
+The concave case follows by reflection.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-kr-local}
+Let $\phi\in C^2$ on the open branch and $0<d_0\le h<t\le d_1<U$. If $k$ is
+convex on $[d_0,d_1]$, then $\kappa_r(h,r(h,t))\ge0$; if $k$ is concave there,
+then $\kappa_r(h,r(h,t))\le0$. No convexity is assumed outside $[d_0,d_1]$.
+\end{lemma}
+
+\begin{proof}
+First let $d_0<h<t<d_1$. Shift $\tilde u=u-d_0$, $\tilde y=y-\phi(d_0)$ and take
+the profile $\tilde\phi(\tilde u)=\phi(d_0+\tilde u)-\phi(d_0)$ on
+$[0,d_1-d_0)$. The equation keeps the form $\tilde u_{\tilde y}=\tilde\phi(\tilde
+u)-\tilde y$. The top and base levels decrease by $d_0$, the endpoint ordinates by
+$\phi(d_0)$, so the half-width is unchanged, and so is the midpoint relative to
+the base value of the profile. Nearby half-widths at the fixed base level still
+correspond to tops in this interval (Lemma~\ref{lem:hl-top}), so $M$ and $M_r$ as
+functions of the half-width are the same, the fit of Lemma~\ref{lem:hl-fit} is the
+same, and so is $\kappa_r$. Lemma~\ref{lem:hl-kr} applied to the shifted branch
+gives the sign. If $h=d_0$ or $t=d_1$, approximate by $(h_n,t_n)\to(h,t)$ from the
+inside; half-widths depend continuously on the data by Lemma~\ref{lem:hl-top}, and
+$\kappa_r$ is continuous on the open set of positive base levels by
+Lemma~\ref{lem:hl-transport}, so the weak sign passes to the limit.
+\end{proof}
+
+\begin{lemma}\label{lem:hl-axis}
+In addition to the assumptions of Lemma~\ref{lem:hl-kr}, let
+$\phi\in C([0,U))$ with $\phi(0)=0$. Let $t$ be a transversal top and $r_0$ its
+half-width on the axis. If $k$ is convex, then the fitted curvature on the axis is
+$C^1$ and $\kappa_r(0,r_0)\ge0$; if moreover $k$ is not affine on $(0,t)$, then
+$\kappa_r(0,r_0)>0$. For concave $k$ the signs are reversed.
+\end{lemma}
+
+\begin{proof}
+The local uniform second order limits of Lemma~\ref{lem:hl-top} give the axis
+values of $M,M_r,M_{rr}$, and on a compact interval of axis half-widths the triple
+$(M,M_r,r)$ lies in a compact subset of the domain of the fit. The smooth inverse
+of Lemma~\ref{lem:hl-fit} and the chain rule give continuous limits of the
+parameters and of $\lambda_r,\kappa_r$ at the axis, which are the corresponding
+derivatives of the axis values. Lemma~\ref{lem:hl-kr} gives the weak sign.
+
+If $k$ is convex and not affine, choose $h_*>0$ such that $k'$ is not constant on
+$[h_*,t]$. Then $e<0$ at every $0<h\le h_*$ along this top. By
+\eqref{eq:hl-fit-transport}, $D\kappa=-Ce>0$ along the top as a function of $h$,
+so $\kappa$ vanishes at most once on this part. By \eqref{eq:hl-Cr}, $C_re$ is
+nonnegative there, and positive except at most at one point. For
+$0<h_2<h_1\le h_*$ the solution of \eqref{eq:hl-p} along the top is
+\begin{equation}\label{eq:hl-p-int}
+p(h_2)=e^{-\int_{h_2}^{h_1}\mathcal T}p(h_1)
++\int_{h_2}^{h_1}\exp\Bigl(-\int_{h_2}^{\varsigma}\mathcal T\Bigr)(C_re)(\varsigma)\,d\varsigma>0 .
+\end{equation}
+To carry this strict sign to the axis we must control the homogeneous factor. By
+the secant bound in the proof of Lemma~\ref{lem:hl-potential}, the negative part
+of the convex function $k$ is bounded near $0$, and
+$\int_\delta^{h_2}k=\phi(h_2)-\phi(\delta)$ has a finite limit; so
+$k\in L^1(0,h_2)$. On the closed end piece of this transversal top, $r>0$,
+$|M|<r$ and $|v|<1$ stay in a compact subset of the open domain; $\alpha_r$ is
+bounded (it only involves $r,M,v$), the fitted and model coefficients are bounded,
+and $P,\mathcal J$ have positive lower bounds. Hence $|\mathcal T|\le c(1+|k(h)|)$
+is integrable. Using $h_2$ as initial point and the nonnegative integral term in
+\eqref{eq:hl-p-int}, we get $p(h)\ge p(h_2)\exp(-\int_0^{h_2}|\mathcal T|)>0$, with
+a bound independent of $0<h<h_2$. Passing to the axis gives the strict sign. For
+concave $k$ apply this to $-\phi$.
+\end{proof}
+
+\subsection{The matching difference}
+
+On a common interval $J$ of axis half-widths let $\Delta=M_+-M_-$ and
+$Q_*=\kappa_+-\kappa_-$, all evaluated on the axis. On both branches
+$M_\pm'=\widehat v(r,M_\pm,\kappa_\pm)$. Integrating along the midpoint and the
+curvature inside the domain of the models gives
+\begin{equation}\label{eq:match-diff}
+\Delta'=\mathcal A\Delta+\mathcal BQ_*,\qquad
+\mathcal A=\int_0^1\widehat v_M(r,M_-+\vartheta\Delta,\kappa_+)\,d\vartheta,\quad
+\mathcal B=\int_0^1\widehat v_\kappa(r,M_-,\kappa_-+\vartheta Q_*)\,d\vartheta>0 .
+\end{equation}
+The two branches need not have the same top level. The coefficients are
+continuously differentiable by Lemmas~\ref{lem:hl-top} and~\ref{lem:hl-fit} and
+\eqref{eq:hl-vhat}.
+
+\subsection{Intercepts}
+
+\begin{lemma}\label{lem:hl-intercept}
+Let $\phi\in C^2((0,U))\cap C([0,U))$ and $k=\phi'$. Let $d\in\R$ and suppose that
+$T(u)=(k(u)-d)/u$ is nondecreasing. Then along every top $t$, at every base level
+$0<h<t$, the fitted parameters satisfy
+\begin{equation}\label{eq:hl-b}
+b(h):=\lambda(h,r)-h\kappa(h,r)-d\le0,\qquad r=r(h,t).
+\end{equation}
+If the top is transversal on the axis and $k(h)\to-\infty$ as $h\to0$, then
+$\lambda(0,r(0,t))<d$.
+\end{lemma}
+
+\begin{proof}
+We first record two facts that only use the fit. Fix $h,t$ and compare the actual
+arc with the fitted quadratic arc. After the shift $z=u-h$, $Y=y-\phi(h)$, both
+arcs vanish at the same endpoints $Y=M\pm r$, since the model and the actual arc
+have the same $r$ and $M$. Write $p(z)=\lambda z+\kappa z^2/2$ and
+$\delta(z)=\phi(h+z)-\phi(h)-p(z)$. The difference of heights $\varpi=z_a-z_p$
+(actual minus model) satisfies
+\begin{equation}\label{eq:hl-w}
+\varpi_Y=\Bigl[\lambda+\tfrac12\kappa(z_a+z_p)\Bigr]\varpi+\delta(z_a).
+\end{equation}
+If $k(u)-\lambda-\kappa(u-h)$ had no zero in $(h,t)$, it would have a fixed strict
+sign, and integration would give $\delta(z_a)$ one strict sign on the open arc.
+Multiplying \eqref{eq:hl-w} by a positive integrating factor contradicts
+$\varpi=0$ at both ends. So there is $c\in(h,t)$ with
+$\lambda=k(c)-\kappa(c-h)$.
+
+Next, $\min_{[h,t]}k'\le\kappa\le\max_{[h,t]}k'$: otherwise, taking the final
+fitted curvature $K=\kappa$, the forcing of Lemma~\ref{lem:hl-force} would have one
+strict sign on the open arc, a contradiction. Hence, for fixed $t$ and
+$h\uparrow t$, $\kappa\to k'(t)$, and by the previous fact $\lambda\to k(t)$. In
+particular
+\begin{equation}\label{eq:hl-b-top}
+\lim_{h\uparrow t}b(h)=k(t)-tk'(t)-d=-t^2T'(t)\le0 .
+\end{equation}
+
+Along the top use $h$ as variable and apply Lemma~\ref{lem:hl-transport}, which
+needs no convexity. By \eqref{eq:hl-fit-transport}, with $e=\lambda-k(h)$,
+\begin{equation}\label{eq:hl-db}
+\frac{db}{dh}=D\lambda-\kappa-hD\kappa=\frac{S+hR}{\mathcal J}\,e .
+\end{equation}
+If $b>0$ and $e\le0$ at some point, then for $h<u\le t$, using $k(u)=d+uT(u)$,
+\[
+k(u)-\lambda-\kappa(u-h)=u\bigl[T(u)-T(h)\bigr]+b\Bigl(\frac uh-1\Bigr)-\frac uh\,e>0,
+\]
+which contradicts the existence of the point $c$ found above. So $e>0$ wherever
+$b>0$, and then $db/dh>0$ since $S,R,\mathcal J>0$ (Lemma~\ref{lem:hl-fit}). If $b$
+were positive somewhere, it would increase strictly as $h$ increases, so it could
+not return to zero before $t$, which contradicts \eqref{eq:hl-b-top}. This proves
+\eqref{eq:hl-b}, also for tops with $T'(t)=0$.
+
+At a transversal axis end, Lemma~\ref{lem:hl-top} gives continuous extensions of
+$r,M,v$ with $r>0$, $|M|<r$, $|v|<1$. By the smooth inverse of
+Lemma~\ref{lem:hl-fit}, $\lambda$ and $\kappa$ have finite limits at the axis, so
+$b(0)=\lambda(0,r(0,t))-d$. If $k(h)\to-\infty$, then $e>0$ on some interval
+$0<h\le h_0$, and \eqref{eq:hl-db} gives $b(0)\le b(h_0/2)<b(h_0)\le0$.
+\end{proof}

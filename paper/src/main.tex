@@ -1,0 +1,123 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dv}{\operatorname{div}}
+
+\title{Bounded quadratic systems have at most two limit cycles}
+
+\author{Xulei Sun}
+\author{Siyan Li}
+\author{Xilin Xia}
+\thanks{Xulei Sun: Yale University, \texttt{xulei.sun@yale.edu}.}
+\thanks{Siyan Li and Xilin Xia: University of Science and Technology of China.}
+
+\date{\today}
+
+\begin{document}
+
+\begin{abstract}
+A planar quadratic system is called bounded if every positive semi-orbit is bounded.
+Perko conjectured that a bounded quadratic system has at most two limit cycles.
+We prove this conjecture. Since bounded quadratic systems with two limit cycles
+are known, the bound is sharp. By results of Dickson--Perko and
+Coll--Gasull--Llibre it suffices to treat systems with three finite
+equilibria. For these systems the line $y=d$ in the Dickson--Perko normal form
+is either invariant or crossed in one direction only, every limit cycle
+surrounds exactly one of the two antisaddles, and on each side of the line the
+system becomes a Li\'enard-type equation. We then split the parameter space
+into twelve cases defined by explicit sign and order conditions. In eleven
+cases each nest of limit cycles contains at most one cycle. In the remaining
+case one nest is empty and the other contains at most two cycles; the proof of
+this bound uses the half-orbit comparison method of Cao, Chen and Tang.
+\end{abstract}
+
+\maketitle
+
+\input{sec1_intro}
+\input{sec2_reduction}
+\input{sec3_tools}
+\input{sec4_transport}
+\input{sec5_halforbits}
+\input{sec6_standard}
+\input{sec7_cases}
+\appendix
+\input{appA_checks}
+
+\section*{Acknowledgments}
+We thank Claude (Anthropic) and GPT (OpenAI) for their assistance with this
+work.
+
+\begin{thebibliography}{99}
+
+\bibitem{CCT}
+C.~Cao, H.~Chen, Y.~Tang,
+New criteria for upper bounds on the number of limit cycles in Li\'enard systems,
+arXiv:2610.30417v2 [math.DS], 2026.
+
+\bibitem{CGL}
+B.~Coll, A.~Gasull, J.~Llibre,
+Some theorems on the existence, uniqueness, and nonexistence of limit cycles
+for quadratic systems,
+\emph{J. Differential Equations} \textbf{67} (1987), 372--399.
+
+\bibitem{Coppel88}
+W.~A. Coppel,
+Quadratic systems with a degenerate critical point,
+\emph{Bull. Austral. Math. Soc.} \textbf{38} (1988), 1--10.
+
+\bibitem{DP}
+R.~J. Dickson, L.~M. Perko,
+Bounded quadratic systems in the plane,
+\emph{J. Differential Equations} \textbf{7} (1970), 251--273.
+
+\bibitem{DHP}
+F.~Dumortier, C.~Herssens, L.~Perko,
+Local bifurcations and a survey of bounded quadratic systems,
+\emph{J. Differential Equations} \textbf{165} (2000), 430--467.
+
+\bibitem{LLZ}
+C.~Li, J.~Llibre, Z.~Zhang,
+Weak focus, limit cycles and bifurcations for bounded quadratic systems,
+\emph{J. Differential Equations} \textbf{115} (1995), 193--223.
+
+\bibitem{Perko}
+L.~Perko,
+\emph{Differential Equations and Dynamical Systems}, 3rd ed.,
+Springer, New York, 2001.
+
+\bibitem{Zhang58}
+Zhang Zhifen,
+On the uniqueness of limit cycles of certain equations of nonlinear oscillations,
+\emph{Dokl. Akad. Nauk SSSR} \textbf{119} (1958), 659--662 (in Russian).
+
+\bibitem{Zhang86}
+Zhang Zhifen,
+Proof of the uniqueness theorem of limit cycles of generalized Li\'enard equations,
+\emph{Applicable Anal.} \textbf{23} (1986), 63--76.
+
+\bibitem{ZZ}
+Zhao Shenqi, Zhang Pingguang,
+Uniqueness of limit cycle for the quadratic systems with weak saddle and focus,
+\emph{Acta Math. Sin. (Engl. Ser.)} \textbf{20} (2004), 647--652.
+
+\end{thebibliography}
+
+\end{document}

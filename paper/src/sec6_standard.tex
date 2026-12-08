@@ -1,0 +1,373 @@
+\section{A normalized Li\'enard equation}\label{sec:standard}
+
+In this section we study the equation
+\begin{equation}\label{eq:standard}
+z'=v,\qquad v'=-g(z)+b(z)v,\qquad
+g=\frac{(z-1)(z-s)(z+j)}{z^2},\qquad b=\frac{k(z-\eta)(z-\xi)}{z^2},
+\end{equation}
+on the half-plane $z>s$, where $0<s<1$, $j>0$, $k>0$ and $0<\eta<\xi$. The prime
+denotes the derivative with respect to the time of \eqref{eq:standard}. The only
+equilibrium in $z>s$ is $(1,0)$. In Section~\ref{sec:cases} the nest on the side of
+the saddle is reduced to this equation, with the saddle at $z=s$.
+
+\begin{theorem}\label{thm:W1}
+If $s<\eta<1\le\xi$, then \eqref{eq:standard} has at most one periodic orbit in
+$z>s$, and if it exists it is a hyperbolic repelling limit cycle.
+\end{theorem}
+
+\begin{theorem}\label{thm:W2}
+If $s<\eta<\xi<1$, then \eqref{eq:standard} has at most two periodic orbits in
+$z>s$.
+\end{theorem}
+
+\subsection{Li\'enard form and residues}
+
+Let $V$ and $F$ be the primitives of $g$ and $b$ with $V(1)=F(1)=0$. With
+$Y=v-F(z)$ equation \eqref{eq:standard} becomes $z'=Y+F(z)$, $Y'=-g(z)$. After
+reversing time and putting $Y=-v+F(z)$ it becomes
+\begin{equation}\label{eq:standard-lienard}
+z'=Y-F(z),\qquad Y'=-g(z).
+\end{equation}
+Both changes map closed orbits to closed orbits. In the coordinate $x=z-1$ these
+are systems \eqref{eq:hl-system} with primitive $-F(1+x)$ and $F(1+x)$
+respectively, and the basic hypotheses of Section~\ref{sec:halforbits} hold on
+$I=(s-1,\infty)$. The fields are smooth, so solutions through the equilibrium are
+unique. We use the potential $V$, and on the two branches $z_-(u)<1<z_+(u)$ with
+$V(z_\pm(u))=u$; $u$ decreases with $z$ on the left branch and increases on the
+right branch. Write $S_z=(z-s)(z+j)$ and
+\[
+R=\frac bg=\frac A{z-1}-\frac B{z-s}+\frac C{z+j},\qquad
+\theta=\frac{1-s}{1+j},
+\]
+\[
+A=\frac{k(1-\eta)(1-\xi)}{(1-s)(1+j)},\qquad
+B=\frac{k(\eta-s)(\xi-s)}{(1-s)(s+j)},\qquad
+C=\frac{k(j+\eta)(j+\xi)}{(1+j)(s+j)} .
+\]
+We also use the coordinate $x=(z-s)/(z+j)$, which maps $z>s$ onto $0<x<1$ and the
+equilibrium to $x=\theta$; note $dx/dz=(s+j)/(z+j)^2>0$. In this section $x$
+denotes this coordinate, not $z-1$. Put
+\[
+\omega(x)=\frac{(x+\theta)(1-x)^3(s+jx)^2}{(1+j)(s+j)^4x^3},\qquad
+-\frac{\omega'}{\omega}=\frac3{1-x}+\frac{2s}{x(s+jx)}+\frac\theta{x(x+\theta)}>0 .
+\]
+
+\subsection{Proof of Theorem~\ref{thm:W1}}
+
+Assume $s<\eta<1\le\xi$. Then $A\le0<B,C$. We use \eqref{eq:standard-lienard}.
+In the notation of Section~\ref{sec:halforbits} the branch profiles are
+$\phi_\pm(u)=F(z_\pm(u))$ with slopes $p_\pm=R(z_\pm(u))$.
+
+\emph{The case $B\ge C\theta^2$.} Let $R_*$ be the function $R$ with $A=0$ and
+$B=C\theta^2$. One checks that $R_{*,x}/V_x=-C\omega(x)$. Put $K=-C\omega(\theta)$.
+Since $V_x$ has the sign of $x-\theta$ and $\omega$ is decreasing,
+\[
+R_{*,x}-KV_x=C\bigl[\omega(\theta)-\omega(x)\bigr]V_x>0
+\]
+on both branches. Passing from $R_*$ to $R$ adds to $R_x$ the term
+\[
+\frac1{s+j}\Bigl[\frac{B-C\theta^2}{x^2}-\frac{A(s+j)^2}{(1+j)^2(x-\theta)^2}\Bigr]\ge0 .
+\]
+Hence $R-KV$ is strictly increasing in $z$ on both branches, which is the
+hypothesis of Proposition~\ref{prop:K} for \eqref{eq:standard-lienard}. There is at
+most one periodic orbit, and it is hyperbolic.
+
+\emph{The case $B<C\theta^2$.} Put $d=R_0(1)$, where $R_0=R-A/(z-1)$, and define
+$z_c$ by $dz_c=Cs/(1+j)+Bj/(1-s)$. Then
+\begin{gather*}
+d=\frac{C(j+s)}{(1+j)^2}+\frac{C\theta^2-B}{1-s}>0,\\
+d(z_c-s)=\frac{B(j+s)}{1-s}>0,\qquad
+d(1-z_c)=\frac{(1+j)(C\theta^2-B)}{1-s}>0,
+\end{gather*}
+so $s<z_c<1$, and
+\begin{equation}\label{eq:W1-R0}
+R_0-d=-d\,\frac{(z-1)(z-z_c)}{S_z}.
+\end{equation}
+Let $H_0(z)=V(z)/(z-1)^2$ and $\ell_V=(\log(S_zH_0))'$. We claim $\ell_V>0$ on
+$z>s$. With $v_\vartheta=1+\vartheta(z-1)$ and $w(v)=(v-s)(v+j)/v^2$, the
+substitution $v=v_\vartheta$ in $V(z)=\int_1^z(v-1)w(v)\,dv$ and differentiation
+in $z$ give
+\[
+H_0(z)=\int_0^1\vartheta\,w(v_\vartheta)\,d\vartheta,\qquad
+H_0'(z)=\int_0^1\vartheta^2w'(v_\vartheta)\,d\vartheta .
+\]
+Differentiation under the integral is allowed because for $z$ in a compact subset
+of $(s,\infty)$ the points $v_\vartheta$ stay in a compact subset of
+$(s,\infty)$; the first formula also gives the smooth extension of $H_0$ to $z=1$.
+Since $w'/w+1/v=s/[v(v-s)]+1/(v+j)>0$ and $\vartheta/v_\vartheta\le1/z$, we get
+$H_0'/H_0>-1/z$. Also $S_z'/S_z>1/z$. This proves the claim. From
+\eqref{eq:W1-R0},
+\begin{equation}\label{eq:W1-T}
+\Bigl(\frac{R_0-d}V\Bigr)'=\frac{d\,[1-z_c+(z-z_c)(z-1)\ell_V]}{(z-1)^2S_zH_0},\qquad
+\Bigl(\frac A{(z-1)V}\Bigr)'=\frac{-A\,[V+(z-1)g]}{(z-1)^2V^2}\ge0 .
+\end{equation}
+Hence $\bigl((R-d)/V\bigr)'>0$ for $z>1$ and for $s<z\le z_c$. Moreover $R>d$ for
+$z_c<z<1$ and $R<d$ for $z>1$.
+
+We need two facts about arcs that compare an arc with the arc of an affine
+profile. Fix $a\in\R$ and write $H_a(r)=H(a,0,r)$, with $H$ as in
+Lemma~\ref{lem:hl-fit}. Consider an arc of a branch at base level $h$, with
+half-width $r$ and midpoint $M$, and let $w_a(y)$ be its height above the base
+level. Shift the ordinate of the affine model by $m=M-H_a(r)$, so that its
+endpoints coincide with those of the arc. The difference $w$ of the heights
+(arc minus model) satisfies
+\[
+w_y=aw+\epsilon_h(w_a)-m,\qquad \epsilon_h(\varsigma)=\phi(h+\varsigma)-\phi(h)-a\varsigma .
+\]
+Multiplying by $e^{-ay}$ and integrating between the endpoints shows that $m$ is
+a weighted average, with positive weights, of $\epsilon_h(w_a)$ over the arc. In
+particular, if $\phi'<a$ at all heights of the open arc, then $M<H_a(r)$. Second,
+along a top, at every positive base level where $M=H_a(r)$, the affine model
+satisfies $H_a'(r)(-r/q)=M/q-a$, and by \eqref{eq:hl-top}
+\begin{equation}\label{eq:W1-affine}
+D\bigl[M-H_a(r)\bigr]=a-\phi'(h)\qquad\text{at points with }M=H_a(r).
+\end{equation}
+
+\begin{lemma}\label{lem:W1-intercept}
+Let $\phi$ be a branch profile as in Lemma~\ref{lem:hl-intercept}, write
+$p=\phi'$, and let $a\in\R$. Assume that $T(u)=(p(u)-a)/u$ is negative near $0$
+and that $T'(u)>0$ at every $u$ with $T(u)\ge0$. Let $t$ be a transversal top with
+$M(0)>H_a(r(0))$ on the axis. Then the fitted slope on the axis satisfies
+$\lambda(0)\le a$. If moreover $p(u)\to-\infty$ as $u\to0$, or
+$p(u)=a-c\sqrt u+O(u)$ with $c>0$, then $\lambda(0)<a$.
+\end{lemma}
+
+\begin{proof}
+By the averaging formula on the axis there is a height $\varsigma>0$ with
+$\phi(\varsigma)>a\varsigma$, so $p(u)>a$ for some $0<u<t$. Since $T<0$ near $0$
+and $T'>0$ wherever $T\ge0$, there is a unique $0<h_*<t$ with $T(h_*)=0$; $T$ is
+strictly increasing on $[h_*,t]$ and $p<a$ on $(0,h_*)$. By the transversal axis
+limits of Lemma~\ref{lem:hl-top} and the continuity of $H_a$, the function
+$M-H_a(r)$ along this top is continuous up to $h=0$, so it is positive near the
+axis. If it vanished for the first time, going up, at some $0<h<h_*$, its left
+derivative there would be nonpositive, while \eqref{eq:W1-affine} gives
+$a-p(h)>0$. Hence $M>H_a(r)$ for all $0<h<h_*$.
+
+Put $\mathcal I=\lambda-h\kappa-a$. By \eqref{eq:hl-fit-transport},
+\[
+D\mathcal I=\frac{S+hR}{\mathcal J}\,e,\qquad e=\lambda-p(h),\qquad
+\lim_{h\uparrow t}\mathcal I=-t^2T'(t)<0,
+\]
+where the limit was computed in the proof of Lemma~\ref{lem:hl-intercept}. Let
+$\mathcal I=0$ at some $h_*\le h<t$. Then $\kappa>T(h)$: otherwise, for
+$h<u\le t$, $p(u)=a+uT(u)>a+u\kappa=\lambda+(u-h)\kappa$, so the shifted profile
+is strictly above the fitted quadratic profile at all positive heights, while the
+two arcs have the same endpoints; this contradicts \eqref{eq:hl-w}. Hence
+$e=h[\kappa-T(h)]>0$. Let $\mathcal I=0$ at some $0<h<h_*$. If $\kappa\le0$, then
+$\lambda=a+h\kappa\le a$, and since $H$ is strictly increasing in both parameters,
+$M\le H_a(r)$, which contradicts the previous paragraph. So $\kappa>0$, and with
+$p(h)<a$ we get $e>0$. Thus $D\mathcal I>0$ at every zero of $\mathcal I$ in
+$(0,t)$. Since $\mathcal I<0$ near the top, $\mathcal I<0$ on $(0,t)$, and the
+axis limit gives $\lambda(0)\le a$.
+
+If $p\to-\infty$, the finite axis fit gives $e>0$ near the axis, so $\mathcal I$
+is strictly increasing there, and $\mathcal I(0)<0$. In the square root case,
+suppose $\lambda(0)=a$. Then $p,\lambda,\kappa$ are bounded near the axis, and
+transversality and $\mathcal J>0$ make $D\lambda$ bounded, so
+$\lambda(h)=a+O(h)$. Then $e=c\sqrt h+O(h)>0$ near the axis, and the same
+argument gives $\mathcal I(0)<0$, a contradiction.
+\end{proof}
+
+We return to the case $B<C\theta^2$. Let $r$ be a matching axis half-width, that
+is, a zero of $\Delta$ in Lemma~\ref{lem:hl-match}.
+
+\emph{Right branch.} Here $p_+<d$, so the affine comparison gives
+$M_+<H_d(r)$. The function $T_+=(p_+-d)/u=(R-d)/V$ is strictly increasing in $u$
+by \eqref{eq:W1-T}, so Lemma~\ref{lem:hl-intercept} gives
+$\mathcal I_+:=\lambda_+-h\kappa_+-d\le0$ at positive levels. If $A<0$, then $p_+\to-\infty$ at
+the axis and Lemma~\ref{lem:hl-intercept} gives $\lambda_+(0)<d$. If $A=0$, then
+by \eqref{eq:W1-R0}
+\[
+R_0'(1)=-\frac{d(1-z_c)}{S_1}<0,\qquad
+z_\pm(u)=1\pm\sqrt{2u/g'(1)}+O(u),\qquad g'(1)=(1-s)(1+j)>0 .
+\]
+So $p_+=d-c\sqrt u+O(u)$ with $c=-R_0'(1)\sqrt{2/g'(1)}>0$. Suppose
+$\lambda_+(0)=d$. By the end of the proof of Lemma~\ref{lem:hl-intercept} the axis
+fit is finite and lies inside the domain of the models; $p_+$ is bounded, so
+\eqref{eq:hl-fit-transport} gives a bounded $D\lambda_+$, hence
+$\lambda_+(h)=d+O(h)$. Then $e=\lambda_+-p_+(h)=c\sqrt h+O(h)>0$ near the axis.
+By \eqref{eq:hl-db}, $D\mathcal I_+>0$ near the axis, so
+$\mathcal I_+(0)<\mathcal I_+(h)\le0$, contradicting
+$\mathcal I_+(0)=\lambda_+(0)-d=0$. So $\lambda_+(0)<d$ in all cases.
+
+\emph{Left branch.} Reflect: $\widehat\phi=-\phi_-$ and $a=-d$. The reflection
+changes the signs of $M,\lambda,\kappa$. At the matching point $M_-=M_+$, so
+$\widehat M=-M_+>H_{-d}(r)$. Here $\widehat T=(d-R(z_-))/u$. Near the axis
+$\widehat p=-R(z_-)$ tends to $-\infty$ if $A<0$, and equals $-d-c\sqrt u+O(u)$
+if $A=0$; in both cases $\widehat T<0$ near $0$, because $R>d$ on $(z_c,1)$. If
+$\widehat T\ge0$, then $R\le d$, which forces $z_-\le z_c$; there
+\eqref{eq:W1-T} gives $\widehat T_u=-\bigl[((R-d)/V)'\bigr]/g>0$, since $g<0$ on
+the left branch. So Lemma~\ref{lem:W1-intercept} applies and gives
+$\widehat\lambda(0)<-d$, that is, $\lambda_-(0)>d$.
+
+\emph{Conclusion.} At every matching point $\lambda_+<d<\lambda_-$. Since
+$H_\lambda,H_\kappa>0$ and the two midpoints are equal, $\kappa_+>\kappa_-$. At
+fixed half-width and midpoint the model value of $H_r$ is strictly increasing in
+$\kappa$ by \eqref{eq:hl-vhat}, so $v_+-v_-=\Delta'(r)>0$. Every zero of $\Delta$
+on the interval of common transversal half-widths is an upward crossing, so there
+is at most one. Since $|v_\pm|<1$, the return map of \eqref{eq:standard-lienard}
+satisfies
+\[
+1-\Pi'=\frac{2(v_+-v_-)}{(1+v_+)(1-v_-)}>0,\qquad
+\Pi'=\frac{(1-v_+)(1+v_-)}{(1+v_+)(1-v_-)}>0,
+\]
+so the periodic orbit, if it exists, is hyperbolic and attracting for
+\eqref{eq:standard-lienard}. Reversing time inverts the return map, so for
+\eqref{eq:standard} the derivative of the return map at the fixed point is
+$1/\Pi'>1$, and the orbit is hyperbolic and repelling. This proves
+Theorem~\ref{thm:W1}.
+
+\subsection{A criterion with conditional curvature}
+
+For the two branches of a Li\'enard system as in Section~\ref{sec:halforbits}
+write $k_\pm=\phi_\pm'$ and $q_\pm=k_\pm'$, derivatives with respect to the
+potential.
+
+\begin{proposition}\label{prop:cond-curv}
+Let the branch profiles be smooth on the open branches and continuous up to the
+axis, and let solutions through the equilibrium be unique. Assume that
+$q_+>0$ and $q_+'<0$ on the right branch, and that $q_-'>0$ at every point of the
+left branch where $q_-\ge0$. Then the system has at most two periodic orbits.
+\end{proposition}
+
+\begin{proof}
+Along every actual top $t$ we lower the base level $h$ and record the half-width
+$r$, the midpoint $M$ and $M_r$ at fixed base level. Lemmas~\ref{lem:hl-top}
+and~\ref{lem:hl-fit} give the unique fitted quadratic model with the same
+$(r,M,M_r)$, and the fitted data and $K_r$ have continuous limits at transversal
+axis endpoints. Here $K$ denotes the fitted curvature, which varies with the arc.
+The two branches are compared on the open interval of common half-widths.
+
+\emph{Step 1.} On the right branch $k_+$ is strictly concave. The strict bounds in
+the proof of Lemma~\ref{lem:hl-baseslope} give $q_+(t)<K<q_+(h)$ at every positive
+base level. Letting $h\downarrow0$ along a fixed top we get $K_+\ge q_+(t)>0$ on
+the axis, and Lemma~\ref{lem:hl-axis} (strict, non-affine case) gives
+$\partial_rK_+<0$ on the axis.
+
+\emph{Step 2.} On the left branch take any arc at a positive base level whose
+fitted curvature $K$ is positive, and keep this $K$ fixed while comparing. Every
+zero of $q_--K$, as a function of $u$, is a strict upward crossing, because there
+$q_-=K>0$ and $q_-'>0$. The forcing of Lemma~\ref{lem:hl-force} cannot vanish
+identically (then $q_-=K$ on an interval, contradicting $q_-'>0$), and it cannot
+have one sign, by \eqref{eq:hl-zero}. Hence $q_--K$ has exactly one zero in
+$(h,t)$ and has opposite strict signs on its two sides; in particular
+$q_-(t)>K$. Going outward from the top, $h(\sigma)$ decreases, so the forcing
+$f_K=-\sigma\sech^2\theta\,(q_--K)$ is first negative and then positive. The
+endpoint comparison of Lemma~\ref{lem:hl-force} gives $E(r)>0$. So, on every left
+arc at a positive base level with positive fitted curvature, the fitting error
+$e_{\rm fit}:=\lambda-k_-(h)$ is negative.
+
+\emph{Step 3.} Fix an actual left top whose axis endpoint has $K_-(0,r_0)>0$, and
+let $K$ now be the fitted curvature at each base level along this top. Write
+$D_h$ for the derivative in the upward direction of the base level. By
+\eqref{eq:hl-fit-transport}, $D_hK=-C_{\rm fit}e_{\rm fit}$ with
+$C_{\rm fit}=R/\mathcal J>0$. By continuity $K>0$ near the axis, and by Step~2, $K$
+increases strictly as long as it is positive; so $K>0$ all the way up to the top.
+Step~2 also gives $q_-(t)>0$, so $q_->0$ and $q_-'>0$ in an open neighbourhood of
+the top, that is, $k_-$ is convex there. Choose $d_0<h_1<t<d_1$ in this
+neighbourhood. Along this top write $p(h)=\partial_rK(h,r(h,t))$.
+Lemma~\ref{lem:hl-kr-local} gives $p(h_1)\ge0$. By \eqref{eq:hl-p}, which needs
+no convexity,
+\[
+D_hp=\mathcal Tp-(C_{\rm fit})_r\,e_{\rm fit}
+\]
+along the top, and Lemma~\ref{lem:hl-Cr} gives $(C_{\rm fit})_r\le0$. So in the
+direction of decreasing base level the forcing $(C_{\rm fit})_re_{\rm fit}$ is
+nonnegative, and $p(h)\ge0$ for every $0<h<h_1$. Passing to the axis by
+Lemmas~\ref{lem:hl-top} and~\ref{lem:hl-fit} gives $\partial_rK_-(0,r_0)\ge0$. We
+only need this at half-widths where the axis fitted curvature is positive.
+
+\emph{Step 4.} On the common interval put $Q_*=K_+-K_-$ and
+$\mathcal D=M_+-M_-$, both on the axis. At a zero of $Q_*$ the two curvatures are
+equal and positive (Step~1), so Steps~1 and~3 give $Q_*'<0$. Hence $Q_*$ has at
+most one zero, where it changes from positive to negative; it may also have no
+zero and keep one sign. By
+\eqref{eq:match-diff}, $\mathcal D'=\mathcal A\mathcal D+\mathcal BQ_*$ with
+$\mathcal B>0$; this identity only uses the derivatives of the model in $M$ and
+$K$. With $\mu(r)=\exp\bigl(-\int^r\mathcal A\bigr)>0$ we get
+$(\mu\mathcal D)'=\mu\mathcal BQ_*$, which has the sign of $Q_*$. So
+$\mu\mathcal D$ is strictly increasing where $Q_*>0$ and strictly decreasing
+where $Q_*<0$; one of these two parts of the interval may be empty. Hence
+$\mathcal D$ has at most two zeros, and if it has two, both are simple. A zero
+that is not simple is a zero of $Q_*$, hence the maximum point of
+$\mu\mathcal D$; it is then the only zero of $\mathcal D$, and it is a double
+zero, since $\mathcal D''=\mathcal BQ_*'<0$ there. By
+Lemma~\ref{lem:hl-match} these zeros correspond to the periodic orbits. The tops
+used on the two sides are the actual tops of the respective arcs and may be at
+different potential levels.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:W2}}
+
+Assume $s<\eta<\xi<1$. Then $A,B,C>0$. We use \eqref{eq:standard} in the
+direction of the original time, with Li\'enard primitive $-F$. Put
+\[
+\delta=C\theta^2-B,\qquad \rho_A=A\Bigl(\frac{s+j}{1+j}\Bigr)^2>0,
+\]
+and, with $h=V$ the potential, $Q_V(x)=-dR/dh$. Differentiating and factoring
+gives
+\begin{equation}\label{eq:W2-QV}
+Q_V(x)=\omega(x)T_V(x),\qquad
+T_V(x)=C+\frac\delta{x^2-\theta^2}+\frac{\rho_Ax^2}{(x-\theta)^3(x+\theta)},
+\end{equation}
+and
+\begin{equation}\label{eq:W2-TV}
+-T_V'=\frac{2x\delta}{(x^2-\theta^2)^2}+\frac{2x\rho_A(x^2+x\theta+\theta^2)}{(x-\theta)^4(x+\theta)^2},
+\end{equation}
+where the prime denotes $d/dx$. These formulas are used on the open branches
+$x\ne\theta$ only.
+
+\emph{The case $B<C\theta^2$.} Then $\delta>0$, and on both open branches
+$T_V'<0$, $\omega>0$ and $\omega'<0$. On the right branch ($x>\theta$) we have
+$T_V>0$, so $Q_V>0$ and $Q_V'<0$. On the left branch, at every point with
+$Q_V\ge0$ we have $T_V\ge0$, so $Q_V'=\omega'T_V+\omega T_V'<0$, also when
+$T_V=0$.
+
+In the original time the branch profiles are $\phi_\pm(h)=-F(z_\pm(h))$, so
+$\phi_\pm'=-R(z_\pm)$ and $q_\pm=\phi_\pm''=Q_V(x(z_\pm(h)))$. Since $x$ increases
+with $h$ on the right branch and decreases on the left branch, the inequalities
+above give
+\[
+q_+>0,\qquad (q_+)_h<0,\qquad q_-\ge0\ \Longrightarrow\ (q_-)_h>0 .
+\]
+Proposition~\ref{prop:cond-curv} gives at most two periodic orbits.
+
+\begin{remark}\label{rem:nonconvex}
+The left slope $k_-$ is not convex on the whole branch in general. For
+$(s,j,k,\eta,\xi)=(1/20,1/20,1,3/50,99/100)$ we have
+$\delta=3488081/4398975>0$, and at $x=3/5<\theta=19/21$,
+$Q_V=-23489/1350$ and $Q_V'=175619/2880>0$. Since $V_x<0$ there,
+$(q_-)_h=Q_V'/V_x<0$. This is why Proposition~\ref{prop:cond-curv} only uses the
+sign of $q_-'$ where $q_-\ge0$.
+\end{remark}
+
+\emph{The case $B\ge C\theta^2$: no periodic orbit.} Fix $s,j,C$ and let
+\[
+R_*=-\frac{C\theta^2}{z-s}+\frac C{z+j},
+\]
+which is regular at $z=1$. By \eqref{eq:W2-QV}, $-dR_*/dh=C\omega(x)$, which also
+extends continuously to $x=\theta$. For a potential level $0<h<V(s)$ let $L<1<U$
+be the two points with $V(L)=V(U)=h$, and $x_L<\theta<x_U$ their coordinates.
+Then
+\[
+\frac d{dh}\bigl\{R_*(U)-R_*(L)\bigr\}=C\bigl[\omega(x_L)-\omega(x_U)\bigr]>0,
+\]
+and the difference tends to $0$ as $h\downarrow0$, so it is positive. Passing to
+the actual residues adds
+\[
+A\,\frac{U-L}{(U-1)(1-L)}+(B-C\theta^2)\,\frac{U-L}{(L-s)(U-s)}>0
+\]
+to the difference. Since $dF(z_\pm(h))/dh=R(z_\pm(h))$, integrating from $0$ to
+$h$ gives $F(U)>F(L)$; near $h=0$ the terms of order $h^{-1/2}$ coming from the
+residue at $z=1$ are integrable because $g'(1)=(1-s)(1+j)>0$. This includes the
+case $B=C\theta^2$.
+
+Now use \eqref{eq:standard-lienard}. If there were a closed orbit, its two arms
+would join at the same two points $Y_-<0<Y_+$ on the line $z=1$. Inside
+$(Y_-,Y_+)$ write the two arms as positive potential levels $h_R(Y)$ and
+$h_L(Y)$. Each arm satisfies $dh/dY=F(z(h))-Y$. At an interior point where
+$h_R=h_L$ we have $(h_R-h_L)'=F(U)-F(L)>0$. Near the two ends, $b(1)>0$ gives
+$F>0$ on the right arm and $F<0$ on the left arm, so $(h_R-h_L)'>0$ there as well,
+even where the two levels differ. Hence $h_R-h_L$ is positive just after $Y_-$ and
+negative just before $Y_+$, so it has an interior zero with nonpositive
+derivative, a contradiction. This proves Theorem~\ref{thm:W2}.
